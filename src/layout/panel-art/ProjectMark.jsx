@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { projectMedia, projectSections } from '../../content/projectMedia'
 import InViewVideo from '../../components/common/InViewVideo'
@@ -63,6 +63,17 @@ function useActiveSection(count) {
 export default function ProjectMark({ project, total }) {
   const sections = useMemo(() => projectSections(project), [project])
   const active = useActiveSection(sections.length)
+  const tocRef = useRef(null)
+
+  // Keep the active section visible inside the (scrollable) index.
+  useEffect(() => {
+    const list = tocRef.current
+    const item = list?.querySelector('.is-on')
+    if (!list || !item) return
+    const lr = list.getBoundingClientRect(), ir = item.getBoundingClientRect()
+    const top = list.scrollTop + (ir.top - lr.top) - list.clientHeight / 2 + ir.height / 2
+    list.scrollTo({ top, behavior: 'smooth' })
+  }, [active])
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })
 
@@ -71,15 +82,17 @@ export default function ProjectMark({ project, total }) {
   return (
     <div className="dossier">
       <div className="dossier-head">
-        <p className="mono dossier-kicker">Case study {project.number} / {pad2(total)}</p>
+        <p className="mono dossier-kicker"><span className="dossier-dot" aria-hidden="true" />Case study {project.number} <span>/ {pad2(total)}</span></p>
         <p className="dossier-title">{project.title}</p>
-        <p className="mono dossier-cat">{project.category} · {project.year}</p>
-        {project.status && <p className="status-pill mono"><span className="status-pill-dot" aria-hidden="true" />{project.status}</p>}
+        <ul className="dossier-tags" aria-label="Project details">
+          {[...project.category.split(' · '), project.year].map(t => <li key={t} className="mono">{t}</li>)}
+          {project.status && <li className="mono dossier-tag-status"><span className="status-pill-dot" aria-hidden="true" />{project.status}</li>}
+        </ul>
       </div>
 
       <Preview project={project} />
 
-      <nav className="dossier-toc" aria-label="Case study sections">
+      <nav className="dossier-toc" aria-label="Case study sections" ref={tocRef}>
         <ol>
           {sections.map((label, n) => (
             <li key={label + n}>
