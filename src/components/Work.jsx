@@ -3,42 +3,29 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motio
 import eventuroxDemo from '../assets/videos/eventurox-demo.mp4'
 import { useTheme } from '../useTheme.js'
 import { readableAccent } from '../utils/color.js'
-
-/* ─── SVG Mockup Previews ───────────────────────────────────────── */
+import CaseStudySections from './CaseStudySections'
+import otoCover from '../assets/images/oto/cover.webp'
+import otoArchitecture from '../assets/images/oto/architecture.webp'
+import otoFindCall1 from '../assets/images/oto/find-call-1.webp'
+import otoFindCall2 from '../assets/images/oto/find-call-2.webp'
+import otoFindCall3 from '../assets/images/oto/find-call-3.webp'
+import otoFamily from '../assets/images/oto/family.webp'
+import otoDriverAvailability from '../assets/images/oto/driver-availability.webp'
+import otoEdgeCases from '../assets/images/oto/edge-cases.webp'
+import otoReviewGaps from '../assets/images/oto/review-gaps.webp'
+import otoDsColour from '../assets/images/oto/ds-colour.webp'
+import otoDsType from '../assets/images/oto/ds-type.webp'
+import otoDsContrast from '../assets/images/oto/ds-contrast.webp'
+import otoDsStates from '../assets/images/oto/ds-states.webp'
 
 /* ─── Mockup Previews (shown in the cursor-following hover card) ── */
 
 function MockupOTO() {
   return (
-    <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%', display: 'block' }}>
-      <rect width="360" height="200" fill="#ecfdf5"/>
-      {/* Phone 1 — pickup on a simple map */}
-      <rect x="44" y="8" width="104" height="184" rx="18" fill="#064e3b"/>
-      <rect x="50" y="20" width="92" height="160" rx="12" fill="#f0fdf4"/>
-      <path d="M50 70 C 80 60, 100 92, 142 80" fill="none" stroke="#bbf7d0" strokeWidth="9"/>
-      <path d="M86 20 L 96 180" fill="none" stroke="#d1fae5" strokeWidth="7"/>
-      <circle cx="94" cy="78" r="13" fill="#10b981" opacity="0.18"/>
-      <circle cx="94" cy="78" r="6" fill="#10b981"/>
-      <rect x="56" y="116" width="80" height="58" rx="9" fill="white" stroke="#d1fae5" strokeWidth="1"/>
-      <rect x="64" y="125" width="40" height="5" rx="2" fill="#064e3b" opacity="0.55"/>
-      <rect x="64" y="153" width="64" height="15" rx="7.5" fill="#10b981"/>
-      <rect x="80" y="158" width="32" height="5" rx="2" fill="white" opacity="0.9"/>
-      {/* Phone 2 — few-tap confirmation with large targets */}
-      <rect x="212" y="8" width="104" height="184" rx="18" fill="#064e3b"/>
-      <rect x="218" y="20" width="92" height="160" rx="12" fill="#f0fdf4"/>
-      {/* Autorickshaw glyph */}
-      <rect x="244" y="38" width="40" height="24" rx="8" fill="#facc15"/>
-      <rect x="250" y="43" width="14" height="10" rx="2" fill="#064e3b" opacity="0.7"/>
-      <circle cx="252" cy="64" r="5" fill="#064e3b"/>
-      <circle cx="278" cy="64" r="5" fill="#064e3b"/>
-      <rect x="234" y="82" width="60" height="6" rx="3" fill="#064e3b" opacity="0.55"/>
-      <rect x="244" y="94" width="40" height="5" rx="2" fill="#10b981" opacity="0.55"/>
-      {[0,1].map(i => (
-        <rect key={i} x="228" y={110+i*26} width="72" height="20" rx="10" fill={i===0?'#10b981':'white'} stroke="#10b981" strokeWidth="1"/>
-      ))}
-      <rect x="248" y="117" width="32" height="6" rx="3" fill="white" opacity="0.9"/>
-      <rect x="248" y="143" width="32" height="6" rx="3" fill="#10b981" opacity="0.7"/>
-    </svg>
+    <img
+      src={otoCover} alt=""
+      style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'center 40%' }}
+    />
   )
 }
 
@@ -117,21 +104,160 @@ const PROJECTS = [
     title: 'OTO',
     category: 'Mobile App · Mobility',
     client: 'Personal Project',
-    year: 'Concept',
+    year: '2026',
     role: 'UX Designer',
     tools: 'Figma · FigJam',
-    hideFields: ['Duration'],
     mockup: MockupOTO,
-    tagline: 'An autorickshaw booking app for villages, designed so that someone using a smartphone for the first time can book a ride in a few taps.',
-    problem: 'In villages, autorickshaws are the everyday way to get around, yet booking one is still largely informal. Mainstream ride-hailing apps aren\'t built for these places: they assume city users who are comfortable with smartphones and long, text-heavy flows. Many of the people OTO is for are using a smartphone for the very first time.',
-    approach: 'I started with people, not screens. I interviewed villagers and local autorickshaw drivers to understand how rides are booked today and where the current process lets each side down. Those conversations set the brief: a booking flow that takes only a few taps and asks nothing of first-time smartphone users that they can\'t do with confidence. I kept the path short, the choices clear and the language familiar, so the app feels like the way people already get a ride rather than something new to learn.',
-    outcome: 'OTO is a booking experience shaped by research with both riders and drivers. It shows my approach to designing for underserved users: understand the real-world habit first, then remove every step that stands between the user and the outcome they want.',
-    metrics: [
-      { value: '2', label: 'Sides of the ride researched: villagers & local drivers' },
-      { value: 'Few-tap', label: 'Booking flow, from opening the app to a booked ride' },
-      { value: 'First-time', label: 'Smartphone users as the design benchmark' },
+    cover: { src: otoCover, alt: 'Three OTO passenger screens: nearby drivers with a Call now button, a verified driver profile, and a driver on the way' },
+    overviewFields: [
+      { label: 'Role', value: 'UX Designer' },
+      { label: 'Platform', value: 'iOS & Android · Passenger and Driver apps' },
+      { label: 'Scope', value: '69 screens · Design system · Viability study' },
+      { label: 'Tools', value: 'Figma · FigJam' },
     ],
-    accent: '#10b981',
+    tagline: 'A village taxi network for rural Kerala. Passengers find a local driver who is free right now and book the ride in one phone call.',
+    sections: [
+      {
+        type: 'text',
+        label: 'The Story',
+        heading: 'Why can\'t a village find a ride?',
+        body: [
+          'It\'s 5:20 AM in a village near Changanassery, Kerala. Mary\'s 71-year-old mother has a 7:30 appointment at Kottayam Medical College, and the first bus near their lane comes after eight. Her brother used to drive them, but he now works in Dubai.',
+          'Ride-hailing apps don\'t come out this far, so Mary works through every number she knows. The auto driver she usually calls doesn\'t answer, twice. An old taxi number is switched off.',
+          'Meanwhile Rajesh, a local auto driver, is sitting at the junction 1.2 km away with an empty seat. He has had no calls in two hours, and no way to tell anyone he is free.',
+          'I told the problem through Rajesh, a driver persona, so both sides of the market stayed in view from the first frame. OTO was designed under the working title Village Taxi Connect, which is the name you\'ll see in the screens below.',
+        ],
+      },
+      {
+        type: 'stats',
+        label: 'Why It Keeps Happening',
+        heading: 'It isn\'t one bad morning.',
+        body: 'Fewer buses, older villages, families working abroad, apps that stop at the town limit, and drivers nobody can see. Desk research showed the problem is structural, and growing.',
+        items: [
+          { value: '35k → 7k', label: 'Private buses in Kerala, 2011 to 2024', source: 'CPPR' },
+          { value: 'Half', label: 'Of daily bus riders lost, 2013 to 2023', source: 'Kerala MVD via CPPR' },
+          { value: '17.5%', label: 'Of rural Keralites are 60 or older', source: 'IAR 2023' },
+          { value: '14 / 370', label: 'Kerala auto stands that list any phone number', source: 'Rentech' },
+        ],
+      },
+      {
+        type: 'quote',
+        label: 'Problem Statement',
+        body: 'Passengers in rural Kerala, many of them older people or relatives booking for them, have no reliable way to find a local auto or taxi that is free right now. Meanwhile, nearby drivers sit idle with no way to show they are available.',
+        quote: 'How might we connect a passenger to a nearby, available driver in one phone call?',
+        cite: 'Rural Kerala · starting in Kottayam',
+      },
+      {
+        type: 'pairs',
+        label: 'The Solution',
+        heading: 'Find a nearby driver. Call directly. Ride.',
+        body: 'Two simple companion apps, one for passengers and one for drivers. There is no dispatch and no commission: the fare is agreed on the call. Every blocker from that bad morning maps to a feature.',
+        items: [
+          { problem: 'Nobody knows which village drivers are free.', feature: 'Online / Away toggle', detail: 'Drivers mark themselves available, so passengers only see drivers who can come now.' },
+          { problem: 'Booking apps need dense driver supply.', feature: 'Direct phone call', detail: 'No dispatch engine. The passenger calls the driver and they agree the fare together.' },
+          { problem: 'Children working abroad can\'t drive their parents.', feature: 'Call for someone else', detail: 'A relative finds a driver for Amma and shares the driver\'s details with her.' },
+          { problem: 'Older users, Malayalam speakers, weak networks.', feature: 'Malayalam-first and light', detail: 'Language is chosen first, villages can be picked by hand, there\'s a slow-network state, and touch targets are 48px.' },
+          { problem: 'Getting into a stranger\'s car.', feature: 'Verified drivers', detail: 'Drivers upload documents for approval. Passengers see ratings and trip counts.' },
+          { problem: 'A call that rings out leaves you stuck.', feature: '“Did you get a ride?”', detail: 'When the passenger returns from the call, one question closes the loop. If it failed, they can try the next driver straight away.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Architecture',
+        heading: 'Two apps, one network',
+        body: 'Passengers find and call a nearby driver. Drivers register once, then simply stay available. I mapped every screen across both apps, 69 in total, before detailing any single flow.',
+        images: [
+          { src: otoArchitecture, alt: 'Information architecture of the passenger app and driver app, with screen counts per section' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Passenger Flow',
+        heading: 'From home to a ride',
+        body: 'Fourteen steps, most of them a single tap. The call itself happens in the phone\'s own dialer, so it works on a weak signal and needs no app literacy mid-ride. When the passenger comes back, the app asks one question: did you get a ride?',
+        images: [
+          { src: otoFindCall1, alt: 'Wireframes: home, vehicle type, passenger count, finding drivers and slow network', caption: 'Home, vehicle type, passenger count, plus the loading and slow-network states.' },
+          { src: otoFindCall2, alt: 'Wireframes: driver list, driver profile, call confirmation, calling, and did you get a ride', caption: 'Driver list, profile, call confirmation, calling, and the return-to-app check.' },
+          { src: otoFindCall3, alt: 'Wireframes: no ride try another driver, ride confirmed, and rating', caption: 'Closing the loop: try another driver, ride confirmed, or rate the driver.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Built for How Villages Work',
+        heading: 'Booking for family, and staying visible',
+        body: 'A son in Dubai or a daughter in Kochi can find a driver for Amma and share the driver\'s details with her. On the other side, drivers switch between Online, Offline and Away, so they can be found without giving up their stand or their regular customers.',
+        images: [
+          { src: otoFamily, alt: 'Wireframes for calling a driver on behalf of a family member and sharing the driver details', caption: 'Call for someone else: who needs the ride, their details, and sharing the driver via WhatsApp or SMS.' },
+          { src: otoDriverAvailability, alt: 'Driver home wireframes showing Online, Offline and Away states', caption: 'Driver home: one switch between Online, Offline and Away, with today\'s calls, rides and rating.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Edge Cases',
+        heading: 'When things go wrong',
+        body: 'Every failure state gives one clear next step: no drivers nearby, a driver who doesn\'t answer, no signal, a location that can\'t be found. After reviewing my own first pass, I added screens for gaps in the original brief, including help and emergency, reporting a problem, expiring documents and blocking prank callers. That brought the total to 28 edge-case screens.',
+        images: [
+          { src: otoEdgeCases, alt: 'Passenger edge-case wireframes: no drivers available, no suitable vehicle, driver unavailable, driver busy', caption: 'Passenger edge cases, each ending in one clear action.' },
+          { src: otoReviewGaps, alt: 'Wireframes added after review: optional sign-in, report a problem, help and emergency, family members, rate later', caption: 'Added after review: the gaps in the original brief.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Design System',
+        heading: 'Dark-first, with one yellow action per screen',
+        body: 'A shared foundation for both apps. Auto Yellow is reserved for the one action that matters on each screen, green for anything live, and charcoal for everything else. Text is never smaller than 16px, touch targets are 48px, contrast meets WCAG AA in both themes, and every style is set in Malayalam as well as English.',
+        columns: 2,
+        images: [
+          { src: otoDsColour, alt: 'Colour usage guidance: yellow for the one action, green for live status', caption: 'Colour usage: about 85% charcoal, 10% yellow, 5% green.' },
+          { src: otoDsType, alt: 'Typography: Outfit, Atkinson Hyperlegible and Noto Sans Malayalam', caption: 'Outfit for headings, Atkinson Hyperlegible for names, numbers and plates, Noto Sans Malayalam alongside both.' },
+          { src: otoDsContrast, alt: 'Contrast ratios for text and colour pairs', caption: 'Contrast checked in both themes.' },
+          { src: otoDsStates, alt: 'Component states for the primary Call driver button', caption: 'Every component state defined, from focus to loading and error.' },
+        ],
+      },
+      {
+        type: 'columns',
+        label: 'Positioning',
+        heading: 'Not another Uber. A phone book of village drivers who are free right now.',
+        body: 'City apps need lots of drivers in one place. A village has a few, and people already know them by name. I compared OTO with Uber, Ola, Rapido and Kerala Savaari, and was explicit about where the big apps are still stronger.',
+        columns: [
+          {
+            title: 'Only in OTO',
+            items: [
+              { title: 'Designed for low density', body: 'Shows the few drivers near a village, by place and landmark, instead of waiting for a match that never comes.' },
+              { title: 'Call first, no dispatch', body: 'One phone call books the ride. It works on a weak network, and it\'s how villagers already book.' },
+              { title: 'Call for someone else', body: 'Family members anywhere can find a driver for a parent and share the details.' },
+              { title: 'Your own drivers', body: 'Saved drivers, verified badges and service areas build trust with people you see again.' },
+            ],
+          },
+          {
+            title: 'Where the big apps are stronger',
+            items: [
+              { title: 'Scale and supply', body: 'Millions of drivers in cities. OTO only works where enough local drivers sign up.' },
+              { title: 'Live tracking and in-app pay', body: 'OTO has no live map or in-app payment by design. The ride happens offline.' },
+              { title: 'Support and safety tooling', body: 'Big apps run support desks and SOS features. OTO relies on verification and ratings.' },
+              { title: 'Fare certainty', body: 'App-set fares avoid haggling. OTO fares are agreed on the call.' },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'text',
+        label: 'Business Model',
+        heading: 'A directory, not a dispatcher',
+        body: [
+          'I also tested whether the idea stands up as a business. OTO never sets or collects the fare. That keeps it out of payments, and out of the “my pay got cut” complaint that drove drivers away from Kerala\'s own Savaari app, even at 8% commission.',
+          'Instead, drivers pay a small flat subscription to be listed, after a 30-day free trial. That follows the zero-commission model Namma Yatri has proven nationally with more than 1 crore users. Passengers search and call for free. Leaving out live GPS, in-app payments and a dispatch engine keeps the product lean to build and cheap to run.',
+          'My verdict: viable as a lean, subscription-funded village directory, but it needs a paid pilot to set the price before it earns a full build.',
+        ],
+      },
+    ],
+    outcome: 'OTO is a complete low-fidelity product specification: 69 screens across a passenger app and a driver app, backed by a design system and a business viability study. The next step is to prove it in the field, starting at one stand: interview 10 to 15 drivers at the Changanassery and Kottayam stands, run a one-week trip diary with families (including relatives abroad), and test the Malayalam call flow with passengers over 60.',
+    metrics: [
+      { value: '69', label: 'Screens across the passenger and driver apps' },
+      { value: '28', label: 'Edge cases designed, from no signal to prank callers' },
+      { value: '1 call', label: 'From finding a driver to a booked ride' },
+    ],
+    accent: '#22A45D',
   },
   {
     id: 8, number: '03',
@@ -544,6 +670,19 @@ function CaseStudyView({ project, onBack, onNext, nextProject }) {
             }}
           />
         )}
+        {project.cover && (
+          <img
+            src={project.cover.src}
+            alt={project.cover.alt}
+            width="1600" height="900"
+            fetchPriority="high"
+            style={{
+              width: '100%', height: 'auto', display: 'block', borderRadius: '12px',
+              border: '1px solid var(--color-border)',
+              marginTop: '2.5rem',
+            }}
+          />
+        )}
         {project.url && (
           <span className="border-beam-wrap" style={{ '--beam-radius': '6px', '--beam-color': project.accent }}>
             <a
@@ -580,12 +719,12 @@ function CaseStudyView({ project, onBack, onNext, nextProject }) {
       {/* Overview */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem)' }}>
         <div className="cs-four-col" style={{ display: 'grid', gap: '2.5rem' }}>
-          {[
+          {(project.overviewFields || [
             { label: 'Role', value: project.role },
             { label: 'Client', value: project.client },
             { label: 'Duration', value: project.duration },
             { label: 'Tools', value: project.tools },
-          ].filter(({ label }) => !(project.hideFields || []).includes(label)).map(({ label, value }) => (
+          ]).filter(({ label }) => !(project.hideFields || []).includes(label)).map(({ label, value }) => (
             <div key={label}>
               <p style={{ fontSize: '0.58rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-tertiary)', fontWeight: 600, marginBottom: '0.65rem', fontFamily: "'Inter', sans-serif" }}>{label}</p>
               <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', fontFamily: "'Inter', sans-serif", lineHeight: 1.55 }}>{value}</p>
@@ -596,7 +735,9 @@ function CaseStudyView({ project, onBack, onNext, nextProject }) {
 
       <Divider />
 
-      {project.overview ? (
+      {project.sections ? (
+        <CaseStudySections sections={project.sections} accent={project.accent} />
+      ) : project.overview ? (
         <>
           {/* Overview */}
           <div style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(2.5rem, 5vw, 5rem) clamp(1rem, 4vw, 2.5rem)' }}>

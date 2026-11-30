@@ -17,6 +17,19 @@
   .cs-metrics { grid-template-columns: 1fr !important; }
 }
 
+/* Two-column blocks (feature pairs, comparisons, image pairs) */
+.cs-two-col { grid-template-columns: 1fr 1fr; }
+@media (max-width: 720px) {
+  .cs-two-col { grid-template-columns: 1fr; }
+}
+
+/* Zoomable case-study images */
+.cs-zoomable { transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.cs-zoomable:hover { border-color: var(--color-border-strong) !important; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-zoomable:hover { transform: none; }
+}
+
 /* Floating cursor preview — hide on touch / narrow viewports */
 @media (pointer: coarse), (max-width: 768px) {
   .floating-preview { display: none !important; }
