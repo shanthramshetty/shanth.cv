@@ -88,16 +88,44 @@ body { background-color: var(--frame); }
 @keyframes dial-blink { 50% { opacity: 0.15; } }
 .dial-zone { position: absolute; left: 0; right: 0; top: 60%; pointer-events: none; text-shadow: 0 0 6px var(--panel), 0 0 12px var(--panel), 0 0 18px var(--panel); text-align: center; color: var(--color-text-tertiary); }
 
-/* Case-study marker */
-.pmark { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; color: var(--color-text-primary); }
-.pmark .mono { color: var(--color-text-tertiary); }
-.pmark-num {
-  font-family: 'Inter', sans-serif; font-weight: 500; line-height: 0.85;
-  font-size: clamp(5rem, 10vw, 10rem); letter-spacing: -0.07em; font-variant-numeric: tabular-nums;
+/* Case-study side panel ("dossier") */
+.panel-left-project .panel-left-art { align-items: stretch; padding: 1rem 0; min-height: 0; }
+.panel-left-project .panel-left-art-inner { height: 100%; }
+.dossier { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 1rem; color: var(--color-text-primary); }
+.dossier-head { display: grid; gap: 0.35rem; }
+.dossier-kicker, .dossier-cat { color: var(--color-text-tertiary); }
+.dossier-head .status-pill { justify-self: start; margin-top: 0.25rem; }
+.dossier-title { font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 0.9; letter-spacing: -0.06em; }
+.dossier-screen {
+  position: relative; flex: 1 1 auto; min-height: 200px; overflow: hidden;
+  border-radius: 12px; background: var(--color-bg-subtle);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
 }
-.pmark-num span { font-size: 0.3em; letter-spacing: 0; color: var(--color-text-tertiary); margin-left: 0.2em; vertical-align: top; }
-.pmark-title { font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(1.4rem, 2.2vw, 2rem); letter-spacing: -0.03em; }
-.pmark-cat { color: var(--color-text-tertiary); }
+.dossier-media { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; border-radius: 6px; }
+.dossier-media.dossier-phone { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35)); }
+video.dossier-media { object-fit: cover; }
+.dossier-art { width: 86%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
+.dossier-art > * { width: 100%; height: 100%; display: block; }
+.dossier-count { position: absolute; right: 0.75rem; bottom: 0.6rem; color: #fff; opacity: 0.8; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.dossier-toc ol { list-style: none; display: grid; gap: 1px; }
+.dossier-toc button {
+  width: 100%; display: flex; align-items: baseline; gap: 0.75rem; padding: 0.45rem 0.25rem; text-align: left;
+  background: none; border: none; border-bottom: 1px solid var(--color-border); cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--color-text-tertiary);
+  transition: color 0.25s ease, padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dossier-toc button .mono { font-size: 0.66rem; }
+.dossier-toc button:hover { color: var(--color-text-primary); }
+.dossier-toc button.is-on { color: var(--color-text-primary); padding-left: 0.75rem; box-shadow: inset 2px 0 0 var(--signal); }
+.dossier-progress { height: 2px; background: var(--color-border-strong); overflow: hidden; }
+.dossier-progress span { display: block; height: 100%; background: var(--signal); transform-origin: left; }
+@media (max-height: 760px) and (min-width: 1024px) {
+  .dossier-toc button { padding: 0.3rem 0.25rem; font-size: 0.85rem; }
+}
+@media (max-width: 1023px) {
+  .dossier-toc, .dossier-progress { display: none; }
+  .dossier-screen { flex: none; aspect-ratio: 4 / 3; }
+}
 
 /* Top navigation: two frosted pills that float over the right panel */
 .topnav {
@@ -167,8 +195,6 @@ body { background-color: var(--frame); }
   .panel-left { position: relative; top: 0; height: auto; }
   .panel-left-work .panel-left-art { padding: 2.5rem 0 2rem; }
   .panel-left-about .panel-left-art { padding: 2rem 0; }
-  .panel-left-project .panel-left-art { padding: 1.75rem 0 1.25rem; }
-  .panel-left-project .pmark-num { font-size: clamp(4rem, 18vw, 6.5rem); }
   .dial { width: min(100%, 380px); }
   .slide { height: min(86svh, 780px); min-height: 520px; }
   .panel-main { min-height: 0; }
@@ -269,3 +295,4 @@ body { background-color: var(--frame); }
 @media (prefers-reduced-motion: reduce) {
   .story-bars i { animation: none; }
 }
+.dossier-toc { min-height: 0; max-height: 42%; overflow-y: auto; scrollbar-width: thin; flex-shrink: 1; }

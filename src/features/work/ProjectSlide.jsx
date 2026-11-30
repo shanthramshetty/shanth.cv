@@ -1,6 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { EASE_OUT } from '../../config/motion'
+import { motion, useReducedMotion, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
 import { pad2 } from '../../utils/format'
 import InViewVideo from '../../components/common/InViewVideo'
 
@@ -14,7 +13,11 @@ function SlideMedia({ project }) {
   return <Mockup />
 }
 
-/** One full-height project slide: brand gradient, framed product, big title. */
+/**
+ * One full-height project slide. As it scrolls into view it grows from a
+ * centred card to the full panel (clip-path inset), and its copy fades in
+ * once it has opened up. Motion is skipped for reduced-motion users.
+ */
 export default function ProjectSlide({ project, index, total, onOpen }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
@@ -22,30 +25,37 @@ export default function ProjectSlide({ project, index, total, onOpen }) {
   const y = useTransform(scrollYProgress, [0, 1], ['8%', '-8%'])
   const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-2, 0, 2])
 
+  // Opening: 0 when the slide's top enters the viewport, 1 when it reaches the top.
+  const { scrollYProgress: open } = useScroll({ target: ref, offset: ['start end', 'start start'] })
+  const side = useTransform(open, [0, 1], [26, 0])
+  const vert = useTransform(open, [0, 1], [16, 0])
+  const radius = useTransform(open, [0, 1], [28, 14])
+  const clip = useMotionTemplate`inset(${vert}% ${side}% ${vert}% ${side}% round ${radius}px)`
+  const copyOpacity = useTransform(open, [0.55, 0.95], [0, 1])
+  const stageScale = useTransform(open, [0, 1], [0.62, 1])
+
   return (
     <article
       ref={ref} className="slide" aria-labelledby={`slide-${project.id}`}
-      onClick={onOpen} style={{ background: project.showcase?.background }}
+      onClick={onOpen}
     >
-      <span className="slide-edge slide-edge-l mono">{project.number} / {pad2(total)}</span>
-      <span className="slide-edge slide-edge-r mono">{project.year}</span>
+      <motion.div
+        className="slide-bg" aria-hidden="true"
+        style={{ background: project.showcase?.background, ...(reduce ? {} : { clipPath: clip }) }}
+      />
+      <motion.span className="slide-edge slide-edge-l mono" style={reduce ? undefined : { opacity: copyOpacity }}>{project.number} / {pad2(total)}</motion.span>
+      <motion.span className="slide-edge slide-edge-r mono" style={reduce ? undefined : { opacity: copyOpacity }}>{project.year}</motion.span>
       {project.status && (
-        <span className="status-pill mono slide-status"><span className="status-pill-dot" aria-hidden="true" />{project.status}</span>
+        <motion.span className="status-pill mono slide-status" style={reduce ? undefined : { opacity: copyOpacity }}><span className="status-pill-dot" aria-hidden="true" />{project.status}</motion.span>
       )}
 
-      <div className="slide-stage" aria-hidden="true">
+      <motion.div className="slide-stage" aria-hidden="true" style={reduce ? undefined : { scale: stageScale }}>
         <motion.div className="slide-frame" style={reduce ? undefined : { y, rotate }}>
           <SlideMedia project={project} />
         </motion.div>
-      </div>
+      </motion.div>
 
-      <motion.div
-        className="slide-copy"
-        initial={reduce ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.8, ease: EASE_OUT }}
-      >
+      <motion.div className="slide-copy" style={reduce ? undefined : { opacity: copyOpacity }}>
         <h2 id={`slide-${project.id}`} className="slide-title">{project.title}</h2>
         <div className="slide-aside">
           <p className="mono slide-cat">{project.category}</p>

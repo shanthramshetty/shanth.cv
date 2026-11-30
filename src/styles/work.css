@@ -3,12 +3,13 @@
 /* Work slides: brand gradient, framed product, big title */
 .slides { display: grid; gap: var(--gap); }
 .slide {
-  position: relative; overflow: hidden; isolation: isolate;
+  position: relative; overflow: hidden; isolation: isolate; background: transparent;
   height: calc(100svh - 2 * var(--gap)); min-height: 560px;
   border-radius: var(--radius-panel); color: #fff; cursor: pointer;
   display: grid; grid-template-rows: minmax(0, 1fr) auto;
   padding: clamp(4rem, 9cqi, 5.5rem) clamp(1rem, 3cqi, 1.75rem) clamp(1rem, 3cqi, 1.75rem);
 }
+.slide-bg { position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-panel); will-change: clip-path; }
 .slide-stage { display: flex; align-items: center; justify-content: center; min-height: 0; }
 .slide-frame {
   width: min(78%, 760px); max-height: 100%; aspect-ratio: 16 / 10; overflow: hidden;
