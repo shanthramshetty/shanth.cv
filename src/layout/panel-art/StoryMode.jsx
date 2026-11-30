@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { JOURNEY, JOURNEY_INTRO } from '../../features/about/about.content'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { pad2 } from '../../utils/format'
 
 const FRAMES = [JOURNEY_INTRO, ...JOURNEY]
-const ADVANCE_MS = 5200
+const ADVANCE_MS = 7000 // time on each scene
 const KIND = { start: 'Start', up: 'High', down: 'Low', turn: 'Turning point', now: 'Now playing' }
 const COLS = 9
 const ROWS = 12
@@ -51,29 +50,21 @@ function Sparkline({ index }) {
 }
 
 /**
- * About page art: the journey as anime scenes.
- * Desktop (sticky panel): the scene follows the reader's scroll through the page.
- * Mobile: the panel isn't pinned, so scenes autoplay with prev/next controls.
+ * About page art: the journey as anime scenes that play one after another
+ * on a slow timer (pausing on hover), with prev/next controls. With reduced
+ * motion the scenes don't autoplay or zoom; readers step through manually.
  */
 export default function StoryMode() {
   const reduce = useReducedMotion()
-  const scrollDriven = useMediaQuery('(min-width: 1024px)')
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const frame = FRAMES[index]
-  const { scrollYProgress } = useScroll()
-
-  useMotionValueEvent(scrollYProgress, 'change', v => {
-    if (!scrollDriven) return
-    const next = Math.min(FRAMES.length - 1, Math.floor(v * FRAMES.length * 0.999))
-    setIndex(i => (i === next ? i : next))
-  })
 
   useEffect(() => {
-    if (scrollDriven || reduce || paused) return
+    if (reduce || paused) return
     const id = setTimeout(() => setIndex(i => (i + 1) % FRAMES.length), ADVANCE_MS)
     return () => clearTimeout(id)
-  }, [index, paused, reduce, scrollDriven])
+  }, [index, paused, reduce])
 
   const go = step => setIndex(i => (i + step + FRAMES.length) % FRAMES.length)
 
@@ -90,7 +81,7 @@ export default function StoryMode() {
             initial={{ opacity: 0, scale: 1.12 }}
             animate={{ opacity: 1, scale: 1.02 }}
             exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 0.01, delay: reduce ? 0 : 0.22 }, scale: { duration: reduce ? 0 : 7, ease: 'linear' } }}
+            transition={{ opacity: { duration: 0.01, delay: reduce ? 0 : 0.22 }, scale: { duration: reduce ? 0 : ADVANCE_MS / 1000 + 0.5, ease: 'linear' } }}
           />
         </AnimatePresence>
         {!reduce && <PixelWipe key={index} seed={index + 1} />}
@@ -120,19 +111,18 @@ export default function StoryMode() {
       </div>
 
       <div className="story-hud">
-        {!scrollDriven && <button className="story-btn" onClick={() => go(-1)} aria-label="Previous chapter">◀</button>}
+        <button className="story-btn" onClick={() => go(-1)} aria-label="Previous chapter">◀</button>
         <div className="story-meter">
           <Sparkline index={index} />
           <div className="story-bars" aria-hidden="true">
             {FRAMES.map((f, i) => (
               <span key={f.title} className={i < index ? 'is-done' : i === index ? 'is-now' : undefined}>
-                {!scrollDriven && i === index && !reduce && !paused && <i key={index} style={{ animationDuration: `${ADVANCE_MS}ms` }} />}
+                {i === index && !reduce && !paused && <i key={index} style={{ animationDuration: `${ADVANCE_MS}ms` }} />}
               </span>
             ))}
           </div>
-          {scrollDriven && <p className="mono story-hint">Scroll to continue the story ↓</p>}
         </div>
-        {!scrollDriven && <button className="story-btn" onClick={() => go(1)} aria-label="Next chapter">▶</button>}
+        <button className="story-btn" onClick={() => go(1)} aria-label="Next chapter">▶</button>
       </div>
     </section>
   )
