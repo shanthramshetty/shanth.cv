@@ -8,6 +8,7 @@ export default function ProjectMark({ project, total }) {
       <p className="pmark-num">{project.number}<span>/{pad2(total)}</span></p>
       <p className="pmark-title">{project.title}</p>
       <p className="mono pmark-cat">{project.category} · {project.year}</p>
+      {project.status && <p className="status-pill mono"><span className="status-pill-dot" aria-hidden="true" />{project.status}</p>}
     </div>
   )
 }

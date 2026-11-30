@@ -44,7 +44,7 @@ export default function CaseStudy({ project, total, onBack, onNext, nextProject 
     { label: 'Duration', value: project.duration },
     { label: 'Tools', value: project.tools },
   ].filter(m => m.value && !(project.hideFields || []).includes(m.label))
-  const allMeta = [...meta, { label: 'Year', value: project.year }]
+  const allMeta = [...meta, { label: 'Year', value: project.year }, ...(project.status ? [{ label: 'Status', value: project.status }] : [])]
 
   let figCount = 0
   const fig = () => ++figCount

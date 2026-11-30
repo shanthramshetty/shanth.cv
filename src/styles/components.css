@@ -68,3 +68,15 @@
     scale: 1.1;
   }
 }
+
+/* Status pill (e.g. "In progress") */
+.status-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.75rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 45%, transparent);
+  color: inherit;
+}
+.status-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: status-pill-pulse 1.8s ease-in-out infinite; }
+@keyframes status-pill-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .status-pill-dot { animation: none; } }

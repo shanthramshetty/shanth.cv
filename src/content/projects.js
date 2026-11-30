@@ -421,7 +421,8 @@ export const PROJECTS = [
     title: 'CamAI',
     category: 'Mobile App · AI',
     client: 'Personal Project',
-    year: 'Concept',
+    year: 'Ongoing',
+    status: 'In progress',
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     hideFields: ['Duration'],
@@ -441,9 +442,28 @@ export const PROJECTS = [
       ],
     },
     tagline: 'An AI camera app that suggests poses and presets based on where you are, without ever leaving the camera.',
-    problem: 'Getting a good photo often means leaving the camera: looking elsewhere for pose ideas, then switching to a separate editor to find a look that suits the scene. Each switch breaks the moment, and the guidance people need lives outside the place where the photo is actually taken.',
-    approach: 'I designed a single capture-to-edit flow where suggestions come to the user. Pose and preset suggestions are based on the user\'s location and surroundings and appear directly in the camera, so the user never has to leave it to get help. In-camera suggestions can easily get in the way, so I tested prototypes with users to tune when suggestions appear and how they are presented.',
-    outcome: 'CamAI puts context-aware AI inside the moment of capture. Prototype testing shaped the timing and presentation of suggestions, keeping the camera fast and uncluttered while still helping users get a better shot.',
+    sections: [
+      {
+        type: 'text',
+        label: 'Status',
+        heading: 'Work in progress.',
+        body: [
+          'CamAI is an ongoing project. The capture-to-edit flow is designed and has been through a first round of prototype testing; I’m now refining the screens.',
+          'New designs and findings will be added here as the work moves forward. Have a thought on it? Send me a postcard from the Post Office.',
+        ],
+      },
+      {
+        type: 'text',
+        label: 'Challenge',
+        body: 'Getting a good photo often means leaving the camera: looking elsewhere for pose ideas, then switching to a separate editor to find a look that suits the scene. Each switch breaks the moment, and the guidance people need lives outside the place where the photo is actually taken.',
+      },
+      {
+        type: 'text',
+        label: 'Approach',
+        body: 'I designed a single capture-to-edit flow where suggestions come to the user. Pose and preset suggestions are based on the user\'s location and surroundings and appear directly in the camera, so the user never has to leave it to get help. In-camera suggestions can easily get in the way, so I tested prototypes with users to tune when suggestions appear and how they are presented.',
+      },
+    ],
+    outcome: 'So far, prototype testing has shaped the timing and presentation of suggestions, keeping the camera fast and uncluttered while still helping users get a better shot. More to come as the project continues.',
     metrics: [
       { value: '0', label: 'App switches needed to get pose & preset ideas' },
       { value: '2', label: 'Context signals behind suggestions: location & surroundings' },

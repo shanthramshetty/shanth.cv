@@ -29,6 +29,9 @@ export default function ProjectSlide({ project, index, total, onOpen }) {
     >
       <span className="slide-edge slide-edge-l mono">{project.number} / {pad2(total)}</span>
       <span className="slide-edge slide-edge-r mono">{project.year}</span>
+      {project.status && (
+        <span className="status-pill mono slide-status"><span className="status-pill-dot" aria-hidden="true" />{project.status}</span>
+      )}
 
       <div className="slide-stage" aria-hidden="true">
         <motion.div className="slide-frame" style={reduce ? undefined : { y, rotate }}>
