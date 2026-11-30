@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import eventuroxDemo from '../assets/videos/eventurox-demo.mp4'
 import { useTheme } from '../useTheme.js'
 import { readableAccent } from '../utils/color.js'
 import CaseStudySections from './CaseStudySections'
+import ProjectShowcase, { InViewVideo } from './ProjectShowcase'
 import otoCover from '../assets/images/oto/cover.webp'
 import otoArchitecture from '../assets/images/oto/architecture.webp'
 import otoFindCall1 from '../assets/images/oto/find-call-1.webp'
@@ -18,7 +19,7 @@ import otoDsType from '../assets/images/oto/ds-type.webp'
 import otoDsContrast from '../assets/images/oto/ds-contrast.webp'
 import otoDsStates from '../assets/images/oto/ds-states.webp'
 
-/* ─── Mockup Previews (shown in the cursor-following hover card) ── */
+/* ─── Project media (shown in the Work listing visual cards) ─────── */
 
 function MockupOTO() {
   return (
@@ -65,9 +66,8 @@ function MockupCamAI() {
 
 function MockupEventurox() {
   return (
-    <video
+    <InViewVideo
       src={eventuroxDemo}
-      autoPlay muted loop playsInline
       style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }}
     />
   )
@@ -89,6 +89,19 @@ const PROJECTS = [
     url: 'https://www.eventurox.in/',
     video: eventuroxDemo,
     mockup: MockupEventurox,
+    showcase: {
+      statement: 'Showing, not telling, what 15 years of events look like.',
+      tags: ['Website', 'Events', 'Live'],
+      summary: 'I designed a new website for an events agency that runs conferences, brand activations and concerts for TCS, Oracle, Amazon, Airbus and Bosch, but whose old site showed none of it.',
+      insight: '15 years, 75+ brands and 3,500+ experiences, finally visible online.',
+      background: 'radial-gradient(120% 90% at 0% 100%, #f59e0b 0%, transparent 55%), radial-gradient(90% 80% at 100% 0%, #b45309 0%, transparent 60%), #1c1310',
+      highlights: [
+        { icon: 'images', title: 'Proof over claims.', detail: 'A bold, editorial Featured section puts real event photography front and center.' },
+        { icon: 'grid', title: 'A showcase of past work.', detail: 'A scrollable gallery of past events backs every claim with evidence.' },
+        { icon: 'search', title: 'Services, sorted.', detail: 'MICE, exhibitions, brand activations and artist management, so enterprise buyers find what matters fast.' },
+        { icon: 'globe', title: 'Live and working.', detail: 'Eventurox.in is now the agency\'s primary digital presence.' },
+      ],
+    },
     tagline: 'The digital home for an experiential events agency — designed to show, not just tell, what 15 years of concerts and corporate events looks like.',
     overview: 'Event U Rox is an experiential events agency that plans and runs large-scale corporate events, conferences, trade shows, brand activations, and concerts for enterprise clients like TCS, Oracle, Amazon, Airbus, and Bosch — but their old website didn\'t reflect any of that. I designed a new site that leads with visual proof over claims: a bold, editorial "Featured" section puts real event photography front and center, backed by a scrollable showcase of past work, with services organised into clear categories (MICE, exhibitions, brand activations, artist management) so enterprise buyers can quickly find what\'s relevant to them.',
     outcome: 'Eventurox.in is live and now serves as the agency\'s primary digital presence, representing 15 years in the industry, 75+ brands served, and 3,500+ experiences delivered.',
@@ -108,6 +121,19 @@ const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupOTO,
+    showcase: {
+      statement: 'Helping a village find a ride in one phone call.',
+      tags: ['MobileApp', 'Mobility', 'DesignSystem'],
+      summary: 'I designed two companion apps that let passengers in rural Kerala find a nearby driver who is free right now, and call them directly. No dispatch, no commission.',
+      insight: '69 screens, 28 edge cases, a Malayalam-first design system and a business viability study.',
+      background: 'radial-gradient(110% 90% at 100% 100%, #22A45D 0%, transparent 55%), radial-gradient(100% 80% at 0% 0%, #F6D843 0%, transparent 50%), #15241b',
+      highlights: [
+        { icon: 'search', title: 'Research that framed it.', detail: 'Bus routes cut, villages ageing, drivers invisible: the problem is structural, not one bad morning.' },
+        { icon: 'phone', title: 'One call, no dispatch.', detail: 'No matching engine. Passengers call a driver directly and agree the fare together.' },
+        { icon: 'users', title: 'Call for someone else.', detail: 'Family working abroad can find a driver for a parent and share the details.' },
+        { icon: 'type', title: 'Malayalam-first system.', detail: 'One yellow action per screen, 16px minimum text and 48px touch targets.' },
+      ],
+    },
     cover: { src: otoCover, alt: 'Three OTO passenger screens: nearby drivers with a Call now button, a verified driver profile, and a driver on the way' },
     overviewFields: [
       { label: 'Role', value: 'UX Designer' },
@@ -269,6 +295,19 @@ const PROJECTS = [
     tools: 'Figma · FigJam',
     hideFields: ['Duration'],
     mockup: MockupCamAI,
+    showcase: {
+      statement: 'Bringing AI suggestions into the moment of capture.',
+      tags: ['MobileApp', 'AI', 'Prototyping'],
+      summary: 'I designed a capture-to-edit flow where pose and preset suggestions, based on where you are, appear without ever leaving the camera.',
+      insight: 'Prototype testing with users tuned when suggestions appear, and when they stay out of the way.',
+      background: 'radial-gradient(120% 90% at 0% 100%, #8b5cf6 0%, transparent 55%), radial-gradient(90% 80% at 100% 0%, #db2777 0%, transparent 55%), #140f24',
+      highlights: [
+        { icon: 'pin', title: 'Context-aware.', detail: 'Suggestions draw on the user\'s location and surroundings.' },
+        { icon: 'camera', title: 'Never leave the camera.', detail: 'Poses and presets appear right in the viewfinder.' },
+        { icon: 'sliders', title: 'Capture to edit.', detail: 'One continuous flow, from framing the shot to applying a look.' },
+        { icon: 'check', title: 'Tuned with users.', detail: 'Prototype tests shaped the timing and presentation of every suggestion.' },
+      ],
+    },
     tagline: 'An AI camera app that suggests poses and presets based on where you are, without ever leaving the camera.',
     problem: 'Getting a good photo often means leaving the camera: looking elsewhere for pose ideas, then switching to a separate editor to find a look that suits the scene. Each switch breaks the moment, and the guidance people need lives outside the place where the photo is actually taken.',
     approach: 'I designed a single capture-to-edit flow where suggestions come to the user. Pose and preset suggestions are based on the user\'s location and surroundings and appear directly in the camera, so the user never has to leave it to get help. In-camera suggestions can easily get in the way, so I tested prototypes with users to tune when suggestions appear and how they are presented.',
@@ -282,253 +321,82 @@ const PROJECTS = [
   },
 ]
 
-/* ─── Floating Preview (cursor-following stacked cards) ─────────── */
-
-function FloatingPreview({ hoveredProject }) {
-  const cursorX = useMotionValue(-500)
-  const cursorY = useMotionValue(-500)
-  const springX = useSpring(cursorX, { stiffness: 160, damping: 24, mass: 0.6 })
-  const springY = useSpring(cursorY, { stiffness: 160, damping: 24, mass: 0.6 })
-
-  useEffect(() => {
-    const onMove = (e) => {
-      cursorX.set(e.clientX + 32)
-      cursorY.set(e.clientY - 100)
-    }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [cursorX, cursorY])
-
-  return (
-    <motion.div
-      className="floating-preview"
-      style={{
-        position: 'fixed',
-        left: springX,
-        top: springY,
-        width: 300,
-        height: 200,
-        pointerEvents: 'none',
-        zIndex: 200,
-      }}
-    >
-      <AnimatePresence mode="wait">
-        {hoveredProject && (() => {
-          const Mockup = hoveredProject.mockup
-          return (
-            <motion.div
-              key={hoveredProject.id}
-              initial={{ opacity: 0, scale: 0.88, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: -8 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                width: '100%', height: '100%',
-                borderRadius: '14px', overflow: 'hidden',
-                border: `1px solid ${hoveredProject.accent}33`,
-                boxShadow: '0 24px 64px rgba(0,0,0,0.85), 0 4px 16px rgba(0,0,0,0.5)',
-                background: 'var(--color-bg)',
-                position: 'relative',
-              }}
-            >
-              <Mockup />
-              <div style={{
-                position: 'absolute', bottom: 0, left: 0, right: 0,
-                padding: '0.6rem 0.85rem',
-                background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%)',
-              }}>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.68rem', fontWeight: 600, color: 'rgba(255,255,255,0.9)', letterSpacing: '0.01em' }}>
-                  {hoveredProject.title}
-                </p>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '0.58rem', color: hoveredProject.accent, letterSpacing: '0.06em', marginTop: '1px' }}>
-                  {hoveredProject.category}
-                </p>
-              </div>
-            </motion.div>
-          )
-        })()}
-      </AnimatePresence>
-    </motion.div>
-  )
-}
-
 /* ─── Work Listing ──────────────────────────────────────────────── */
 
-function ProjectRow({ project, index, onClick, onHover }) {
-  const [hovered, setHovered] = useState(false)
-
-  const handleEnter = () => { setHovered(true); onHover(project) }
-  const handleLeave = () => { setHovered(false); onHover(null) }
-
+function WorkListing({ onSelect }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.06 + index * 0.07, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      onClick={onClick}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
-      className="project-row"
-      style={{
-        position: 'relative',
-        padding: '2.25rem 0',
-        cursor: 'pointer',
-        borderBottom: '1px solid var(--color-border)',
-        '--pr-accent': project.accent,
-      }}
+      key="listing"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}
+      style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 7rem' }}
     >
-      {/* Accent bar */}
-      <motion.div
-        animate={{ scaleY: hovered ? 1 : 0, opacity: hovered ? 1 : 0 }}
-        initial={{ scaleY: 0, opacity: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          position: 'absolute', left: 0, top: 0, bottom: 0,
-          width: '2px', background: project.accent,
-          transformOrigin: 'bottom', borderRadius: '0 2px 2px 0',
-        }}
-      />
-
-      <div className="project-row-content" style={{ paddingLeft: '1.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* Header */}
+      <div className="work-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'clamp(3rem, 7vw, 5rem)' }}>
         <div>
-          <div className="project-row-head" style={{ display: 'flex', alignItems: 'baseline', gap: '1.75rem', marginBottom: '0.55rem' }}>
-            <span className="project-row-number" style={{
-              fontSize: '0.6rem', letterSpacing: '0.12em',
-              fontFamily: "'Inter', sans-serif", fontWeight: 500, flexShrink: 0,
-              color: hovered ? project.accent : 'var(--color-text-tertiary)',
-              transition: 'color 0.3s',
-            }}>
-              {project.number}
-            </span>
-            <motion.h2
-              className="project-row-title"
-              animate={{ x: hovered ? 8 : 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 'clamp(1.35rem, 5vw, 3rem)',
-                fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1,
-                color: hovered ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
-                transition: 'color 0.3s',
-              }}
-            >
-              {project.title}
-            </motion.h2>
-          </div>
-          <p className="project-row-meta" style={{
-            marginLeft: 'calc(1.75rem + 2.25rem)',
-            fontSize: '0.75rem', fontFamily: "'Inter', sans-serif", letterSpacing: '0.02em',
-            color: hovered ? 'var(--color-text-secondary)' : 'var(--color-text-tertiary)',
-            transition: 'color 0.3s',
-          }}>
-            {project.category} &nbsp;·&nbsp; {project.client} &nbsp;·&nbsp; {project.year}
-          </p>
-        </div>
-
-        <motion.div
-          className="project-row-arrow"
-          animate={{ x: hovered ? 5 : 0, borderColor: hovered ? project.accent : 'var(--color-border)' }}
-          transition={{ duration: 0.35 }}
-          style={{
-            flexShrink: 0, width: '42px', height: '42px',
-            border: '1px solid var(--color-border)', borderRadius: '50%',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-            stroke={hovered ? project.accent : 'var(--color-text-tertiary)'}
-            strokeWidth="2" style={{ transition: 'stroke 0.3s' }}
-          >
-            <path d="M7 17L17 7M17 7H7M17 7v10"/>
-          </svg>
-        </motion.div>
-      </div>
-    </motion.div>
-  )
-}
-
-function WorkListing({ onSelect }) {
-  const [hoveredProject, setHoveredProject] = useState(null)
-
-  return (
-    <>
-      <FloatingPreview hoveredProject={hoveredProject} />
-
-      <motion.div
-        key="listing"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}
-        style={{ maxWidth: '1100px', margin: '0 auto', padding: 'clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 7rem' }}
-      >
-        {/* Header */}
-        <div className="work-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '3.5rem' }}>
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              style={{
-                fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: 'var(--color-text-tertiary)', fontFamily: "'Inter', sans-serif",
-                fontWeight: 600, marginBottom: '0.75rem',
-              }}
-            >
-              Selected Work
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                fontFamily: "'Caveat', cursive",
-                fontSize: 'clamp(2.75rem, 6vw, 5rem)',
-                color: 'var(--color-text-primary)', lineHeight: 0.95, margin: 0,
-              }}
-            >
-              Case Studies
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 'clamp(1rem, 2vw, 1.4rem)',
-                color: 'var(--color-text-secondary)',
-                marginTop: '0.4rem', fontWeight: 400,
-              }}
-            >
-              Research-led design for web and mobile products.
-            </motion.p>
-          </div>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25, duration: 0.5 }}
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
             style={{
-              fontSize: '0.7rem', color: 'var(--color-text-tertiary)',
-              fontFamily: "'Inter', sans-serif", letterSpacing: '0.06em',
-              paddingBottom: '0.4rem',
+              fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase',
+              color: 'var(--color-text-tertiary)', fontFamily: "'Inter', sans-serif",
+              fontWeight: 600, marginBottom: '0.75rem',
             }}
           >
-            0{PROJECTS.length} projects
-          </motion.span>
+            Selected Work
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              fontFamily: "'Caveat', cursive",
+              fontSize: 'clamp(2.75rem, 6vw, 5rem)',
+              color: 'var(--color-text-primary)', lineHeight: 0.95, margin: 0,
+            }}
+          >
+            Case Studies
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            style={{
+              fontFamily: "'DM Serif Display', serif",
+              fontSize: 'clamp(1rem, 2vw, 1.4rem)',
+              color: 'var(--color-text-secondary)',
+              marginTop: '0.4rem', fontWeight: 400,
+            }}
+          >
+            Research-led design for web and mobile products.
+          </motion.p>
         </div>
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.25, duration: 0.5 }}
+          style={{
+            fontSize: '0.7rem', color: 'var(--color-text-tertiary)',
+            fontFamily: "'Inter', sans-serif", letterSpacing: '0.06em',
+            paddingBottom: '0.4rem',
+          }}
+        >
+          {String(PROJECTS.length).padStart(2, '0')} projects
+        </motion.span>
+      </div>
 
-        <div className="work-list-divider" style={{ height: '1px', background: 'var(--color-border)' }} />
-
-        {PROJECTS.map((project, i) => (
-          <ProjectRow
-            key={project.id}
-            project={project}
-            index={i}
-            onClick={() => onSelect(project.id)}
-            onHover={setHoveredProject}
-          />
-        ))}
-      </motion.div>
-    </>
+      {PROJECTS.map((project, i) => (
+        <ProjectShowcase
+          key={project.id}
+          project={project}
+          index={i}
+          total={PROJECTS.length}
+          onOpen={() => onSelect(project.id)}
+        />
+      ))}
+    </motion.div>
   )
 }
 
