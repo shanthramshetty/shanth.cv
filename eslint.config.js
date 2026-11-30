@@ -31,4 +31,9 @@ export default defineConfig([
       'react/jsx-uses-vars': 'error',
     },
   },
+  {
+    // Vercel Functions run on Node.js
+    files: ['api/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])

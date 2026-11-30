@@ -1,0 +1,36 @@
+/* About page */
+
+/* About */
+.about { padding: clamp(5rem, 10cqi, 7.5rem) clamp(1.25rem, 4cqi, 3rem) clamp(4rem, 8cqi, 6rem); }
+.about-title {
+  font-family: 'Inter', sans-serif; font-weight: 500;
+  font-size: clamp(2.6rem, 8.5cqi, 6.5rem); line-height: 0.95; letter-spacing: -0.055em;
+  color: var(--color-text-primary); margin-bottom: clamp(3rem, 7cqi, 5rem);
+}
+.about-row {
+  display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: 1rem clamp(1.5rem, 4cqi, 3rem);
+  padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--color-border-strong);
+}
+.about-label { font-weight: 400; color: var(--color-text-tertiary); padding-top: 0.3rem; }
+.about-info { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3cqi, 2.5rem); align-items: start; }
+.about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 30%; border-radius: 10px; display: block; }
+.about-lead { font-size: clamp(1.15rem, 2.4cqi, 1.55rem); line-height: 1.38; letter-spacing: -0.02em; color: var(--color-text-primary); }
+.about-p { margin-top: 1rem; font-size: 0.98rem; line-height: 1.7; color: var(--color-text-secondary); max-width: 58ch; }
+.about-p-sm { font-size: 0.9rem; margin-top: 0.3rem; }
+.about-list { list-style: none; display: grid; gap: 1.5rem; }
+.about-list-tight { gap: 0.55rem; }
+.about-exp { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1rem; }
+.about-when { color: var(--color-text-tertiary); padding-top: 0.2rem; }
+.about-strong { font-size: 1rem; font-weight: 500; color: var(--color-text-primary); }
+.about-strong span { font-weight: 400; color: var(--color-text-secondary); }
+.about-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 2rem; font-size: 1rem; color: var(--color-text-primary); }
+.about-link { color: var(--color-text-primary); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; font-size: 1rem; }
+.about-link:hover { color: var(--signal); }
+.about-link-big { font-size: clamp(1.1rem, 2.8cqi, 1.8rem); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+@container (max-width: 640px) {
+  .about-row { grid-template-columns: 1fr; gap: 0.9rem; padding-bottom: 2rem; }
+  .about-info { grid-template-columns: 1fr; }
+  .about-photo { max-width: 340px; }
+  .about-exp { grid-template-columns: 1fr; gap: 0.3rem; }
+}

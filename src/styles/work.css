@@ -1,0 +1,45 @@
+/* Work: full-height project slides */
+
+/* Work slides: brand gradient, framed product, big title */
+.slides { display: grid; gap: var(--gap); }
+.slide {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: calc(100svh - 2 * var(--gap)); min-height: 560px;
+  border-radius: var(--radius-panel); color: #fff; cursor: pointer;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  padding: clamp(4rem, 9cqi, 5.5rem) clamp(1rem, 3cqi, 1.75rem) clamp(1rem, 3cqi, 1.75rem);
+}
+.slide-stage { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.slide-frame {
+  width: min(78%, 760px); max-height: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: clamp(8px, 1.4cqi, 14px); background: #111;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-frame > *, .slide-media-el { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+.slide-edge { position: absolute; top: clamp(4.5rem, 8cqi, 5rem); color: rgba(255, 255, 255, 0.78); }
+.slide-edge-l { left: clamp(1rem, 3cqi, 1.75rem); }
+.slide-edge-r { right: clamp(1rem, 3cqi, 1.75rem); }
+.slide-copy {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem;
+  padding-top: clamp(1rem, 3cqi, 2rem);
+}
+.slide-title {
+  font-family: 'Inter', sans-serif; font-weight: 500;
+  font-size: clamp(3.25rem, 15cqi, 10rem); line-height: 0.8; letter-spacing: -0.065em;
+  margin-left: -0.04em; transition: letter-spacing 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-aside { max-width: 30ch; display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 0.4rem; }
+.slide-cat { color: rgba(255, 255, 255, 0.75); }
+.slide-statement { font-size: clamp(0.98rem, 1.9cqi, 1.15rem); line-height: 1.4; color: rgba(255, 255, 255, 0.92); }
+.slide-cta {
+  display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; padding: 0; align-self: flex-start;
+  background: none; border: none; color: #fff; cursor: pointer;
+}
+.slide-cta-sq { width: 18px; height: 18px; background: var(--signal); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide:hover .slide-cta-sq, .slide-cta:focus-visible .slide-cta-sq { transform: rotate(90deg) scale(1.15); }
+.slide:hover .slide-title { letter-spacing: -0.055em; }
+@container (max-width: 640px) {
+  .slide-copy { flex-direction: column; align-items: flex-start; }
+  .slide-frame { width: 92%; }
+}

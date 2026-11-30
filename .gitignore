@@ -29,3 +29,4 @@ dist-ssr
 # Local design source files (raw exports, not used by the site)
 /NawPay/
 /*.png
+.env*
