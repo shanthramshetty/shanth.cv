@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { JOURNEY, JOURNEY_INTRO } from '../../features/about/about.content'
 import { pad2 } from '../../utils/format'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
 
 const FRAMES = [JOURNEY_INTRO, ...JOURNEY]
 const ADVANCE_MS = 7000 // time on each scene
@@ -50,9 +51,10 @@ function Sparkline({ index }) {
 }
 
 /**
- * About page art: the journey as anime scenes that play one after another
- * on a slow timer (pausing on hover), with prev/next controls. With reduced
- * motion the scenes don't autoplay or zoom; readers step through manually.
+ * About page art: the journey as anime scenes. They play on a slow timer
+ * (pausing on hover) and, on desktop where this panel is pinned, scrolling
+ * the page also switches to the matching chapter. Prev/next always work.
+ * With reduced motion there is no autoplay or zoom.
  */
 export default function StoryMode() {
   const reduce = useReducedMotion()
@@ -65,6 +67,21 @@ export default function StoryMode() {
     const id = setTimeout(() => setIndex(i => (i + 1) % FRAMES.length), ADVANCE_MS)
     return () => clearTimeout(id)
   }, [index, paused, reduce])
+
+  // Desktop: scrolling into a new stretch of the page jumps to that chapter.
+  // Only fires when the scroll-derived chapter changes, so the timer still
+  // advances while the reader lingers.
+  const pinned = useMediaQuery('(min-width: 1024px)')
+  const { scrollYProgress } = useScroll()
+  const lastScrollChapter = useRef(0)
+  useMotionValueEvent(scrollYProgress, 'change', v => {
+    if (!pinned) return
+    const chapter = Math.min(FRAMES.length - 1, Math.floor(v * FRAMES.length * 0.999))
+    if (chapter !== lastScrollChapter.current) {
+      lastScrollChapter.current = chapter
+      setIndex(chapter)
+    }
+  })
 
   const go = step => setIndex(i => (i + step + FRAMES.length) % FRAMES.length)
 
