@@ -6,12 +6,19 @@ import sceneSpec from '../../assets/images/journey/03-spec.webp'
 import sceneSwitch from '../../assets/images/journey/04-switch.webp'
 import sceneScale from '../../assets/images/journey/05-scale.webp'
 import sceneNow from '../../assets/images/journey/06-now.webp'
+import film00 from '../../assets/images/film/00.webp'
+import film01 from '../../assets/images/film/01.webp'
+import film02 from '../../assets/images/film/02.webp'
+import film03 from '../../assets/images/film/03.webp'
+import film04 from '../../assets/images/film/04.webp'
+import film05 from '../../assets/images/film/05.webp'
+import film06 from '../../assets/images/film/06.webp'
 
 
 /**
  * My journey, told as chapters. `level` drives the life line: higher = a high
  * point, lower = a low. `kind` is 'start' | 'up' | 'down' | 'turn' | 'now'.
- * `caption` and `image` (an anime scene) drive the left-panel story mode.
+ * `caption` and `image` (an anime scene) describe each chapter.
  * Add a childhood chapter (or any highs and lows) by adding entries here.
  */
 /** Opening frame of the story mode, before the chapters. */
@@ -99,3 +106,18 @@ export const EDUCATION = [
 ]
 
 export const CERTS = ['Google UX Design Certificate', 'AWS Certified Cloud Practitioner', 'Cloud and DevOps Certification']
+
+/**
+ * The journey film in the About page's left panel: a vintage 1998-trailer
+ * cut, one scene per chapter, a lone figure climbing the hill. `kicker` is
+ * the title card, `line` the narration shown over the scene.
+ */
+export const FILM = [
+  { kicker: '1998', image: film00, line: 'Every journey starts on the ground. Mine began in the street, where life was simple and the days were long.' },
+  { kicker: 'Chapter one', image: film01, line: 'Before the screen, there was the street. The games, the kites, the questions I could not yet answer.' },
+  { kicker: 'Chapter two', image: film02, line: 'Then came the classrooms. Two degrees, two cities, and a habit of asking why before asking how.' },
+  { kicker: 'Chapter three', image: film03, line: 'On the cricket field I learned to read the play before the ball moved. Patience, timing and the courage to adapt.' },
+  { kicker: 'Chapter four', image: film04, line: 'Code came first. I built desktop apps, mobile apps, and the early bridges between them. Then I found the people who would use what I built.' },
+  { kicker: 'Chapter five', image: film05, line: 'Now I design AI, fintech and healthcare products at 7EDGE, where every screen has to work for someone real.' },
+  { kicker: 'Chapter six', image: film06, line: 'And the climb continues. I am growing as a creative, chasing the dream, and looking at the next hill.' },
+]

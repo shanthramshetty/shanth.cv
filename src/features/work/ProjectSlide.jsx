@@ -1,7 +1,10 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
-import { pad2 } from '../../utils/format'
+import { motion, useTransform } from 'framer-motion'
 import InViewVideo from '../../components/common/InViewVideo'
+
+const CARD = 0.62 // card size while browsing, relative to the full panel
+const THUMB = 0.15 // size of the previous/next peeks at the top and bottom
+const PEEK_Y = 43 // % offset of the peeks from the centre
+const OUT_Y = 72 // % offset once a slide has left past an edge
 
 function SlideMedia({ project }) {
   const hero = project.hero || {}
@@ -13,60 +16,43 @@ function SlideMedia({ project }) {
   return <Mockup />
 }
 
-/**
- * One full-height project slide. As it scrolls into view it grows from a
- * centred card to the full panel (clip-path inset), and its copy fades in
- * once it has opened up. Motion is skipped for reduced-motion users.
- */
-export default function ProjectSlide({ project, index, total, onOpen }) {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['8%', '-8%'])
-  const rotate = useTransform(scrollYProgress, [0, 0.5, 1], [-2, 0, 2])
+const lerp = (a, b, t) => a + (b - a) * t
 
-  // Opening: 0 when the slide's top enters the viewport, 1 when it reaches the top.
-  const { scrollYProgress: open } = useScroll({ target: ref, offset: ['start end', 'start start'] })
-  const side = useTransform(open, [0, 1], [26, 0])
-  const vert = useTransform(open, [0, 1], [16, 0])
-  const radius = useTransform(open, [0, 1], [28, 14])
-  const clip = useMotionTemplate`inset(${vert}% ${side}% ${vert}% ${side}% round ${radius}px)`
-  const copyOpacity = useTransform(open, [0.55, 0.95], [0, 1])
-  const stageScale = useTransform(open, [0, 1], [0.62, 1])
+/**
+ * One project in the work carousel, positioned continuously from `pos` (the
+ * smoothed, fractional carousel position) and `open` (0 = card, 1 = full
+ * panel). At distance 0 it is the card/full panel, at ±1 a small peek above
+ * or below, and beyond that it slides out past the edge and fades, so the
+ * loop wraps invisibly.
+ */
+export default function ProjectSlide({ project, i, n, pos, open, current, onSelect }) {
+  const dist = useTransform(pos, p => {
+    const d = (((i - p) % n) + n) % n
+    return d > n / 2 ? d - n : d
+  })
+  const scale = useTransform([dist, open], ([d, o]) => {
+    const a = Math.min(1, Math.abs(d))
+    return lerp(lerp(CARD, 1, o), THUMB, a)
+  })
+  const y = useTransform(dist, d => {
+    const a = Math.abs(d)
+    const off = a <= 1 ? a * PEEK_Y : PEEK_Y + (a - 1) * (OUT_Y - PEEK_Y)
+    return `${Math.sign(d) * off}%`
+  })
+  const opacity = useTransform(dist, d => 1 - Math.min(1, Math.max(0, Math.abs(d) - 1)))
+  const zIndex = useTransform(dist, d => Math.round(10 - Math.abs(d) * 3))
 
   return (
-    <article
-      ref={ref} className="slide" aria-labelledby={`slide-${project.id}`}
-      onClick={onOpen}
+    <motion.div
+      className={`wslide${current ? ' is-current' : ''}`}
+      style={{ scale, y, opacity, zIndex }}
+      onClick={onSelect}
+      aria-hidden={!current}
     >
-      <motion.div
-        className="slide-bg" aria-hidden="true"
-        style={{ background: project.showcase?.background, ...(reduce ? {} : { clipPath: clip }) }}
-      />
-      <motion.span className="slide-edge slide-edge-l mono" style={reduce ? undefined : { opacity: copyOpacity }}>{project.number} / {pad2(total)}</motion.span>
-      <motion.span className="slide-edge slide-edge-r mono" style={reduce ? undefined : { opacity: copyOpacity }}>{project.year}</motion.span>
-      {project.status && (
-        <motion.span className="status-pill mono slide-status" style={reduce ? undefined : { opacity: copyOpacity }}><span className="status-pill-dot" aria-hidden="true" />{project.status}</motion.span>
-      )}
-
-      <motion.div className="slide-stage" aria-hidden="true" style={reduce ? undefined : { scale: stageScale }}>
-        <motion.div className="slide-frame" style={reduce ? undefined : { y, rotate }}>
-          <SlideMedia project={project} />
-        </motion.div>
-      </motion.div>
-
-      <motion.div className="slide-copy" style={reduce ? undefined : { opacity: copyOpacity }}>
-        <h2 id={`slide-${project.id}`} className="slide-title">{project.title}</h2>
-        <div className="slide-aside">
-          <p className="mono slide-cat">{project.category}</p>
-          {project.showcase?.statement && <p className="slide-statement">{project.showcase.statement}</p>}
-          <button className="slide-cta mono" onClick={e => { e.stopPropagation(); onOpen() }}>
-            <span className="slide-cta-sq" aria-hidden="true" />
-            See details
-            <span className="sr-only"> of {project.title}, project {index + 1} of {total}</span>
-          </button>
-        </div>
-      </motion.div>
-    </article>
+      <div className="wslide-bg" style={{ background: project.showcase?.background }} />
+      <div className="wslide-stage">
+        <div className="slide-frame"><SlideMedia project={project} /></div>
+      </div>
+    </motion.div>
   )
 }
