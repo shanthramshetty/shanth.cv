@@ -131,47 +131,6 @@
 
 /* ── Responsive layout helpers ────────────────────────────────── */
 
-/* Photo masonry grid */
-.photo-masonry {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: 280px 280px 320px;
-  gap: 6px;
-}
-
-@media (max-width: 768px) {
-  .photo-masonry {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(4, 200px);
-  }
-  .photo-tall  { grid-row: span 1 !important; }
-  .photo-wide  { grid-column: span 2 !important; }
-}
-
-@media (max-width: 480px) {
-  .photo-masonry {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-  .photo-masonry > * { min-height: 220px; }
-  .photo-wide         { grid-column: span 1 !important; }
-}
-
-/* Design experiment cards */
-.experiment-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-}
-
-@media (max-width: 900px) {
-  .experiment-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 560px) {
-  .experiment-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 /* About page stats */
 .about-stats {
   display: grid;
@@ -196,38 +155,6 @@
     margin-bottom: 2rem !important;
   }
 }
-
-/* Work showcase shimmer skeleton */
-@keyframes shimmer {
-  0%   { background-position: -600px 0; }
-  100% { background-position:  600px 0; }
-}
-.skeleton {
-  background: linear-gradient(90deg, #1c1c1f 25%, #262629 50%, #1c1c1f 75%);
-  background-size: 600px 100%;
-  animation: shimmer 1.6s infinite linear;
-  border-radius: 6px;
-}
-.skeleton-pulse {
-  animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.4; }
-}
-
-/* Horizontal scroll snap */
-.work-scroll {
-  display: flex;
-  gap: 1.25rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 1rem;
-  scrollbar-width: none;
-}
-.work-scroll::-webkit-scrollbar { display: none; }
-.work-scroll > * { scroll-snap-align: start; flex-shrink: 0; }
 
 /* Loader – DecryptedText styles */
 .loader-quote {
@@ -279,141 +206,6 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-scrollbar-thumb);
   border-radius: 3px;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   HOME PAGE
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* ── Split hero grid ─────────────────────────────────────────────── */
-.home-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: center;
-  min-height: calc(100svh - 64px - 200px);
-}
-
-@media (max-width: 768px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    min-height: unset;
-  }
-  /* Photo column: render before text on mobile for visual impact */
-  .home-grid > div:last-child { order: -1; }
-}
-
-/* ── CTA buttons ─────────────────────────────────────────────────── */
-.home-cta-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.72rem 1.55rem;
-  border-radius: 999px;
-  background: #111;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  border: none;
-  cursor: pointer;
-  min-height: 44px;
-  transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  outline: none;
-}
-.home-cta-primary:hover {
-  background: #2a2a2a;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-}
-.home-cta-primary:active { transform: translateY(0); box-shadow: none; }
-
-.home-cta-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.72rem 1.55rem;
-  border-radius: 999px;
-  background: transparent;
-  color: #333;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  border: 1.5px solid rgba(0,0,0,0.18);
-  cursor: pointer;
-  min-height: 44px;
-  transition: border-color 0.2s, color 0.2s, transform 0.18s;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  outline: none;
-}
-.home-cta-outline:hover {
-  border-color: #111;
-  color: #111;
-  transform: translateY(-2px);
-}
-.home-cta-outline:active { transform: translateY(0); }
-
-/* ── Social link buttons ─────────────────────────────────────────── */
-.home-social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  color: #999;
-  text-decoration: none;
-  transition: color 0.2s, background 0.2s;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  outline: none;
-}
-.home-social-link:hover {
-  color: #111;
-  background: rgba(0,0,0,0.05);
-}
-
-/* ── Stats strip ─────────────────────────────────────────────────── */
-.home-stats {
-  display: flex;
-  align-items: stretch;
-  border-top: 1px solid rgba(0,0,0,0.07);
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.home-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1;
-  padding: 0 clamp(1.25rem, 3.5vw, 2.75rem) 0 0;
-}
-
-.home-stat-sep {
-  position: absolute;
-  right: 0;
-  top: 8%;
-  height: 84%;
-  width: 1px;
-  background: rgba(0,0,0,0.08);
-}
-
-@media (max-width: 480px) {
-  .home-stats {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .home-stat { padding: 0; }
-  .home-stat-sep { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -528,11 +320,6 @@ body {
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Smooth page-transition layering */
-.page-wrap {
-  will-change: opacity, transform;
-}
-
 /* Ensure all interactive elements have consistent focus rings */
 button:focus-visible,
 a:focus-visible {
@@ -547,86 +334,6 @@ input, textarea, select, button {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LANYARD / HOME HERO LAYOUT
-   ═══════════════════════════════════════════════════════════════════ */
-
-/* ── Hero flex row ───────────────────────────────────────────────── */
-.home-hero-flex {
-  flex-direction: row;
-}
-
-/* ── Text column ─────────────────────────────────────────────────── */
-.home-text-col {
-  flex-shrink: 0;
-}
-
-/* ── Lanyard column ──────────────────────────────────────────────── */
-.home-lanyard-col {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.home-profile-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: clamp(1rem, 3vw, 2.5rem);
-}
-
-.home-profile-img {
-  width: clamp(220px, 30vw, 380px);
-  height: clamp(220px, 30vw, 380px);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  box-shadow: 0 8px 48px rgba(0,0,0,0.12), 0 2px 16px rgba(0,0,0,0.07);
-  border: 3px solid rgba(255,255,255,0.85);
-}
-
-/* ── Mobile: stack vertically, lanyard on top ────────────────────── */
-@media (max-width: 768px) {
-  .home-hero-flex {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 0 !important;
-    min-height: unset !important;
-    padding-top: clamp(1rem, 3vw, 2rem) !important;
-    padding-bottom: 0 !important;
-  }
-
-  .home-text-col {
-    width: 100% !important;
-    order: 2;
-    padding-top: 0;
-  }
-
-  .home-lanyard-col {
-    width: 100% !important;
-    order: 1;
-  }
-
-  .home-profile-img {
-    width: clamp(160px, 55vw, 280px);
-    height: clamp(160px, 55vw, 280px);
-  }
-}
-
-@media (max-width: 480px) {
-  .home-profile-img {
-    width: 180px;
-    height: 180px;
-  }
-}
-
-/* ── Tablet: tighten the text column ────────────────────────────── */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .home-text-col {
-    width: clamp(260px, 38%, 420px) !important;
-  }
-}
-
-/* ═══════════════════════════════════════════════════════════════════
    HERO PAGE — BENTO LAYOUT
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -637,13 +344,6 @@ input, textarea, select, button {
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-/* Bento row: experience + products side by side */
-.hero-bento-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
 }
 
 /* ── CTA buttons ─────────────────────────────────────────────────── */
@@ -764,11 +464,6 @@ input, textarea, select, button {
     justify-content: center;
   }
 
-  /* ── TrueFocus bento row: stack vertically ── */
-  .hero-bento-row {
-    grid-template-columns: 1fr;
-  }
-
   /* ── TrueFocus focus row: stack ── */
   .hero-focus-row {
     grid-template-columns: 1fr;
@@ -793,16 +488,6 @@ input, textarea, select, button {
     padding: 0.6rem 1.1rem;
   }
 
-  /* ── About page portrait: max width ── */
-  .about-portrait {
-    max-width: 260px;
-    margin: 0 auto;
-  }
-
-  /* ── Work page cards: full width ── */
-  .work-grid {
-    grid-template-columns: 1fr !important;
-  }
 }
 
 /* ── Ultra-narrow phones (≤380px): the navbar (logo + 3 pills + sound +

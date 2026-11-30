@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import profileImg from '../assets/images/profile.jpeg'
+import profileImg from '../assets/images/profile.webp'
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0 },
