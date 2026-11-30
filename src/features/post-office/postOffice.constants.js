@@ -7,14 +7,15 @@ export const STAMPS = [
   { id: 'leaf', label: 'Leaf', bg: '#22a45d', glyph: 'M14 50 C14 26 30 12 52 12 C52 34 38 50 14 50 Z M14 50 L40 24' },
 ]
 
+/** Paper colours are theme-aware and live in styles/post-office.css (.po-paper-<id>). */
 export const PAPERS = [
-  { id: 'cream', label: 'Cream', bg: '#fbf6ea', ink: '#1b1b1b' },
-  { id: 'blush', label: 'Blush', bg: '#fbe3dc', ink: '#1b1b1b' },
-  { id: 'sky', label: 'Sky', bg: '#dfe9fb', ink: '#14213d' },
-  { id: 'mint', label: 'Mint', bg: '#dcf2e4', ink: '#12301f' },
+  { id: 'cream', label: 'Cream' },
+  { id: 'blush', label: 'Blush' },
+  { id: 'sky', label: 'Sky' },
+  { id: 'mint', label: 'Mint' },
 ]
 
-export const paperById = id => PAPERS.find(p => p.id === id) || PAPERS[0]
+export const paperClass = id => `po-paper-${(PAPERS.find(p => p.id === id) || PAPERS[0]).id}`
 export const stampById = id => STAMPS.find(s => s.id === id) || STAMPS[0]
 
 /** Window events used to connect the left-panel mailbox with the page. */

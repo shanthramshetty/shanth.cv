@@ -3,14 +3,14 @@ import { useTheme } from '../hooks/useTheme'
 import { SITE } from '../config/site'
 import { EASE_OUT } from '../config/motion'
 import Dial from './panel-art/Dial'
-import OrbitPortrait from './panel-art/OrbitPortrait'
+import StoryMode from './panel-art/StoryMode'
 import ProjectMark from './panel-art/ProjectMark'
 import Mailbox from './panel-art/Mailbox'
 
 /** Pick the illustration for the current view. */
 function PanelArt({ page, project, total }) {
   if (project) return <ProjectMark project={project} total={total} />
-  if (page === 'about') return <OrbitPortrait />
+  if (page === 'about') return <StoryMode />
   if (page === 'post') return <Mailbox />
   return <Dial />
 }

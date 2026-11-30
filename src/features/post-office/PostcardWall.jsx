@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { fetchWall } from '../../services/postcardsApi'
 import { EASE_OUT } from '../../config/motion'
-import { paperById } from './postOffice.constants'
+import { paperClass } from './postOffice.constants'
 import Stamp from './Stamp'
 
 /** Approved postcards, pinned at slight angles and draggable. */
@@ -31,13 +31,11 @@ export default function PostcardWall({ refreshKey }) {
 
   return (
     <div className="po-wall" ref={boardRef}>
-      {cards.map((c, i) => {
-        const paper = paperById(c.paper)
-        return (
+      {cards.map((c, i) => (
           <motion.article
             key={c.id}
-            className="po-card po-card-wall"
-            style={{ background: paper.bg, color: paper.ink, '--tilt': `${((i * 37) % 9) - 4}deg` }}
+            className={`po-card po-card-wall ${paperClass(c.paper)}`}
+            style={{ '--tilt': `${((i * 37) % 9) - 4}deg` }}
             drag={!reduce} dragConstraints={boardRef} dragElastic={0.2} dragMomentum={false}
             whileDrag={{ scale: 1.05, rotate: 0, zIndex: 5 }}
             initial={reduce ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
@@ -49,8 +47,7 @@ export default function PostcardWall({ refreshKey }) {
             </div>
             <p className="po-wall-msg">{c.message}</p>
           </motion.article>
-        )
-      })}
+      ))}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fetchInbox, moderatePostcard } from '../../services/postcardsApi'
-import { paperById } from './postOffice.constants'
+import { paperClass } from './postOffice.constants'
 import Stamp from './Stamp'
 
 const KEY = 'postoffice:key'
@@ -68,7 +68,7 @@ export default function InboxPage({ onExit }) {
         : (
           <ul className="po-inbox-list">
             {cards.map(c => (
-              <li key={c.id} className="po-card po-inbox-card" style={{ background: paperById(c.paper).bg, color: paperById(c.paper).ink }}>
+              <li key={c.id} className={`po-card po-inbox-card ${paperClass(c.paper)}`}>
                 <div className="po-card-wall-top">
                   <span className="mono po-from">
                     {c.name || 'Anonymous'}{c.place ? ` · ${c.place}` : ''} · {new Date(c.createdAt).toLocaleString()}

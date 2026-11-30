@@ -16,6 +16,17 @@
 .po-section-label span { color: var(--color-text-tertiary); }
 .po-note { font-size: 0.95rem; color: var(--color-text-secondary); margin: -0.75rem 0 1.75rem; max-width: 56ch; }
 
+/* Paper colours (theme-aware): --paper surface, --ink text, --rule ruled lines */
+.po-paper-cream { --paper: #fbf6ea; --ink: #1b1b1b; --rule: rgba(0, 0, 0, 0.12); --rule-strong: rgba(0, 0, 0, 0.22); }
+.po-paper-blush { --paper: #fbe3dc; --ink: #1b1b1b; --rule: rgba(0, 0, 0, 0.12); --rule-strong: rgba(0, 0, 0, 0.22); }
+.po-paper-sky   { --paper: #dfe9fb; --ink: #14213d; --rule: rgba(20, 33, 61, 0.14); --rule-strong: rgba(20, 33, 61, 0.26); }
+.po-paper-mint  { --paper: #dcf2e4; --ink: #12301f; --rule: rgba(18, 48, 31, 0.14); --rule-strong: rgba(18, 48, 31, 0.26); }
+:root[data-theme='dark'] .po-paper-cream { --paper: #1f1d19; --ink: #efe9dc; --rule: rgba(255, 255, 255, 0.09); --rule-strong: rgba(255, 255, 255, 0.2); }
+:root[data-theme='dark'] .po-paper-blush { --paper: #2a1c1d; --ink: #f6dcd6; --rule: rgba(255, 220, 214, 0.1); --rule-strong: rgba(255, 220, 214, 0.22); }
+:root[data-theme='dark'] .po-paper-sky   { --paper: #172031; --ink: #dbe6fb; --rule: rgba(219, 230, 251, 0.1); --rule-strong: rgba(219, 230, 251, 0.22); }
+:root[data-theme='dark'] .po-paper-mint  { --paper: #16261e; --ink: #d4efdf; --rule: rgba(212, 239, 223, 0.1); --rule-strong: rgba(212, 239, 223, 0.22); }
+:root[data-theme='dark'] .po-card { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 22px 40px -22px rgba(0, 0, 0, 0.8); }
+
 /* Stamps: perforated edges via a radial-gradient mask */
 .po-stamp {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -30,6 +41,7 @@
 /* Postcards */
 .po-card {
   position: relative; border-radius: 6px;
+  background: var(--paper); color: var(--ink);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 40px -22px rgba(0, 0, 0, 0.35);
 }
 .po-card-edit {
@@ -45,14 +57,14 @@
 .po-message {
   flex: 1; min-height: 9rem; resize: none; border: none; outline: none; background: transparent; color: inherit;
   font-family: 'Inter', sans-serif; font-size: clamp(1rem, 2.2cqi, 1.25rem); line-height: 2rem;
-  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), rgba(0, 0, 0, 0.12) calc(2rem - 1px) 2rem);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2rem - 1px), var(--rule) calc(2rem - 1px) 2rem);
   background-attachment: local;
 }
 .po-message::placeholder, .po-line input::placeholder { color: inherit; opacity: 0.4; }
 .po-count { align-self: flex-end; opacity: 0.5; margin-top: 0.4rem; }
 .po-card-right { display: flex; flex-direction: column; gap: 0.9rem; }
 .po-card-top { display: flex; justify-content: flex-end; margin-bottom: auto; padding-bottom: 0.75rem; }
-.po-line { display: grid; gap: 0.15rem; border-bottom: 1px solid rgba(0, 0, 0, 0.22); padding-bottom: 0.3rem; }
+.po-line { display: grid; gap: 0.15rem; border-bottom: 1px solid var(--rule-strong, var(--color-border-strong)); padding-bottom: 0.3rem; }
 .po-line .mono { opacity: 0.55; font-size: 0.64rem; }
 .po-line input {
   border: none; outline: none; background: transparent; color: inherit; min-height: 32px;
@@ -69,7 +81,7 @@
 .po-pick label.is-on { outline-color: var(--color-text-primary); }
 .po-pick input { position: absolute; opacity: 0; pointer-events: none; }
 .po-pick label:has(input:focus-visible) { outline-color: var(--signal); }
-.po-swatch { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.po-swatch { width: 26px; height: 26px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule-strong); }
 .po-btn {
   margin-left: auto; display: inline-flex; align-items: center; gap: 0.7rem; min-height: 48px; padding: 0 1.25rem;
   border: none; border-radius: 999px; cursor: pointer;

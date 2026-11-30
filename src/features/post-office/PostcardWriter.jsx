@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { POSTCARD_LIMITS } from '../../models/postcard'
 import { sendPostcard } from '../../services/postcardsApi'
 import { EASE_OUT } from '../../config/motion'
-import { STAMPS, PAPERS, POSTCARD_EVENTS, paperById } from './postOffice.constants'
+import { STAMPS, PAPERS, POSTCARD_EVENTS, paperClass } from './postOffice.constants'
 import Stamp from './Stamp'
 import Postmark from './Postmark'
 
@@ -18,7 +18,6 @@ export default function PostcardWriter({ onSent }) {
   const [form, setForm] = useState(EMPTY)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [error, setError] = useState('')
-  const paper = paperById(form.paper)
   const set = key => e => setForm(f => ({ ...f, [key]: e.target.value }))
 
   // When composing started (used by the server as a bot check).
@@ -72,8 +71,7 @@ export default function PostcardWriter({ onSent }) {
       <AnimatePresence mode="wait">
         <motion.form
           key="card" onSubmit={submit} noValidate
-          className="po-card po-card-edit"
-          style={{ background: paper.bg, color: paper.ink }}
+          className={`po-card po-card-edit ${paperClass(form.paper)}`}
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: '-60%', y: '-30%', rotate: -14, scale: 0.4, transition: { duration: 0.7, ease: [0.7, 0, 0.84, 0] } }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
@@ -126,7 +124,7 @@ export default function PostcardWriter({ onSent }) {
             <label key={p.id} className={form.paper === p.id ? 'is-on' : undefined} title={p.label}>
               <input type="radio" name={`${uid}-paper`} value={p.id} checked={form.paper === p.id} onChange={set('paper')} />
               <span className="sr-only">{p.label}</span>
-              <span className="po-swatch" style={{ background: p.bg }} aria-hidden="true" />
+              <span className={`po-swatch ${paperClass(p.id)}`} aria-hidden="true" />
             </label>
           ))}
         </fieldset>
