@@ -36,7 +36,7 @@ src/
   context/                    theme provider
   utils/                      color.js (readable accents) · format.js (time, dates)
   components/common/          Cursor, Loader, InViewVideo, DecryptedText, Reveal, Lightbox
-  layout/                     LeftPanel, TopNav, panel-art/ (Dial, JourneyFilm, ProjectMark, Mailbox)
+  layout/                     LeftPanel, TopNav, panel-art/ (Dial, JourneyBook, ProjectMark, Mailbox)
   features/
     work/                     WorkPage · WorkCarousel (looping, quynh-style) · ProjectSlide
     case-study/               CaseStudy · CaseStudySection · CaseStudyCover · blocks.jsx · BlockParts.jsx

@@ -108,16 +108,16 @@ export const EDUCATION = [
 export const CERTS = ['Google UX Design Certificate', 'AWS Certified Cloud Practitioner', 'Cloud and DevOps Certification']
 
 /**
- * The journey film in the About page's left panel: a vintage 1998-trailer
- * cut, one scene per chapter, a lone figure climbing the hill. `kicker` is
- * the title card, `line` the narration shown over the scene.
+ * The journey book in the About page's left panel: one scrapbook page per
+ * chapter. `title` and `tag` head the page, `line` is the narration and
+ * `image` the scene photo.
  */
-export const FILM = [
-  { kicker: '1998', image: film00, line: 'Every journey starts on the ground. Mine began in the street, where life was simple and the days were long.' },
-  { kicker: 'Chapter one', image: film01, line: 'Before the screen, there was the street. The games, the kites, the questions I could not yet answer.' },
-  { kicker: 'Chapter two', image: film02, line: 'Then came the classrooms. Two degrees, two cities, and a habit of asking why before asking how.' },
-  { kicker: 'Chapter three', image: film03, line: 'On the cricket field I learned to read the play before the ball moved. Patience, timing and the courage to adapt.' },
-  { kicker: 'Chapter four', image: film04, line: 'Code came first. I built desktop apps, mobile apps, and the early bridges between them. Then I found the people who would use what I built.' },
-  { kicker: 'Chapter five', image: film05, line: 'Now I design AI, fintech and healthcare products at 7EDGE, where every screen has to work for someone real.' },
-  { kicker: 'Chapter six', image: film06, line: 'And the climb continues. I am growing as a creative, chasing the dream, and looking at the next hill.' },
+export const BOOK = [
+  { title: 'Opening', tag: 'Dawn', image: film00, line: 'Every journey starts on the ground. This one begins at dawn, at the foot of a hill, with one step.' },
+  { title: 'Childhood', tag: '1998', image: film01, line: 'Before the screen, there was the street. Games, kites, and questions I could not yet answer. That was where the climb began.' },
+  { title: 'Education', tag: 'BCA · MCA', image: film02, line: 'Then came the classrooms. A BCA at Mangalore University, an MCA at VTU, and a habit of asking why before how.' },
+  { title: 'Cricket', tag: 'The field', image: film03, line: 'On the cricket field I learned to read the play before the ball moved. Patience, timing, and the courage to adapt. Those lessons still shape how I work.' },
+  { title: 'Career', tag: '2021 – 2024', image: film04, line: 'Code came first. I built apps as an intern at Luminar Technolab and as a trainee at NeST Digital, then went freelance. Along the way I found the people who would use what I built.' },
+  { title: 'Now', tag: '7EDGE', image: film05, line: 'Today I design AI, fintech and healthcare products at 7EDGE, where every screen has to work for someone real.' },
+  { title: 'Next', tag: 'The next hill', image: film06, line: "The climb continues. I'm growing as a creative, chasing the dream, and looking toward the next hill." },
 ]
