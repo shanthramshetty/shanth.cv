@@ -25,3 +25,7 @@ dist-ssr
 
 .vercel
 .claude
+
+# Local design source files (raw exports, not used by the site)
+/NawPay/
+/*.png
