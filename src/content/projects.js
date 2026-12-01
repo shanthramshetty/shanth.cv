@@ -17,6 +17,17 @@ import otoDsColour from '../assets/images/oto/ds-colour.webp'
 import otoDsType from '../assets/images/oto/ds-type.webp'
 import otoDsContrast from '../assets/images/oto/ds-contrast.webp'
 import otoDsStates from '../assets/images/oto/ds-states.webp'
+import otoStory01 from '../assets/images/oto/story/slide-01.webp'
+import otoStory02 from '../assets/images/oto/story/slide-02.webp'
+import otoStory03 from '../assets/images/oto/story/slide-03.webp'
+import otoStory04 from '../assets/images/oto/story/slide-04.webp'
+import otoStory05 from '../assets/images/oto/story/slide-05.webp'
+import otoStory06 from '../assets/images/oto/story/slide-06.webp'
+import otoStory07 from '../assets/images/oto/story/slide-07.webp'
+import otoStory08 from '../assets/images/oto/story/slide-08.webp'
+import otoStory09 from '../assets/images/oto/story/slide-09.webp'
+import otoStory10 from '../assets/images/oto/story/slide-10.webp'
+import otoStory11 from '../assets/images/oto/story/slide-11.webp'
 import nawPlayMerchant from '../assets/images/nawpay/play-merchant.webp'
 import nawPlayCustomer from '../assets/images/nawpay/play-customer.webp'
 import nawWebTopup from '../assets/images/nawpay/web-topup.webp'
@@ -83,6 +94,25 @@ export const PROJECTS = [
           'Ride-hailing apps don\'t come out this far, so Mary works through every number she knows. The auto driver she usually calls doesn\'t answer, twice. An old taxi number is switched off.',
           'Meanwhile Rajesh, a local auto driver, is sitting at the junction 1.2 km away with an empty seat. He has had no calls in two hours, and no way to tell anyone he is free.',
           'I told the problem through Rajesh, a driver persona, so both sides of the market stayed in view from the first frame. OTO was designed under the working title Village Taxi Connect, which is the name you\'ll see in the screens below.',
+        ],
+      },
+      {
+        type: 'deck',
+        label: 'Problem Story',
+        heading: 'The whole problem, told by Rajesh',
+        body: 'Before designing a single screen, I wrote the problem as an 11-slide story narrated by a driver persona: one hard morning, the research behind it, the problem statement, and how the product answers it. Swipe through, or tap a slide to enlarge it.',
+        slides: [
+          { src: otoStory01, alt: 'Meet Rajesh, an auto driver in Changanassery, who narrates the story.', caption: 'Meet the narrator' },
+          { src: otoStory02, alt: '5:20 AM: Mary\'s 71-year-old mother has a 7:30 hospital appointment in Kottayam, and the first bus comes after eight.', caption: 'The need' },
+          { src: otoStory03, alt: 'Mary tries every number she knows: a missed auto driver, a switched-off taxi, and a ride app with no cars nearby.', caption: 'The search' },
+          { src: otoStory04, alt: 'Rajesh sits at the junction 1.2 km away with an empty seat and no calls in two hours.', caption: 'The other side' },
+          { src: otoStory05, alt: 'Why it keeps happening: bus cuts, an ageing population and auto stands without listed numbers.', caption: 'Why it keeps happening' },
+          { src: otoStory06, alt: 'The problem statement, with who, where and when, ending in a How Might We question.', caption: 'The problem statement' },
+          { src: otoStory07, alt: 'The solution: Rajesh goes Online, Mary calls him, and Amma is on her way.', caption: 'The solution' },
+          { src: otoStory08, alt: 'Every blocker from the morning mapped to a feature, from the Online toggle to the did-you-get-a-ride check.', caption: 'Every blocker, answered' },
+          { src: otoStory09, alt: 'Comparison of Uber, Rapido, Ola, Kerala Savaari and Village Taxi Connect on village reach, booking and commission.', caption: 'City apps vs the village' },
+          { src: otoStory10, alt: 'What only Village Taxi Connect does, and where the big apps are still stronger.', caption: 'What\'s special' },
+          { src: otoStory11, alt: 'Next steps: field validation with drivers, families and elders, starting at one stand.', caption: 'What we\'ll prove next' },
         ],
       },
       {

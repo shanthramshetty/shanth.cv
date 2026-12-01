@@ -1,6 +1,6 @@
 import Reveal from '../../components/common/Reveal'
 import { pad2 } from '../../utils/format'
-import { Heading, Prose, Figure, Phone } from './BlockParts'
+import { Heading, Prose, Figure, Phone, Deck } from './BlockParts'
 
 /*
  * Content blocks for case-study sections. Each block maps a section object
@@ -148,6 +148,11 @@ export const BLOCKS = {
         {s.images.map(img => <Reveal key={img.src}><Figure img={img} index={fig()} onOpen={onOpen} /></Reveal>)}
       </div>
     ),
+  }),
+
+  deck: ({ s, onOpen }) => ({
+    body: <><Heading>{s.heading}</Heading><Prose body={s.body} /></>,
+    wide: <Reveal><Deck slides={s.slides} onOpen={onOpen} label={s.label} /></Reveal>,
   }),
 
   flow: ({ s, accent, onOpen }) => ({

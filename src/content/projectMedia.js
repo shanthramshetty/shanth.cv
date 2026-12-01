@@ -8,6 +8,7 @@ export function projectMedia(project, max = 10) {
   if (project.cover) out.push({ src: project.cover.src, alt: project.cover.alt, kind: 'image' })
   for (const s of project.sections || []) {
     if (s.type === 'gallery') s.images.forEach(i => out.push({ src: i.src, alt: i.alt, kind: 'image' }))
+    if (s.type === 'deck') s.slides.slice(0, 1).forEach(i => out.push({ src: i.src, alt: i.alt, kind: 'image' }))
     if (s.type === 'flow') s.steps.forEach(i => out.push({ src: i.src, alt: i.alt, kind: 'phone' }))
     if (s.type === 'screens') s.screens.forEach(i => out.push({ src: i.src, alt: i.alt, kind: 'phone' }))
   }
