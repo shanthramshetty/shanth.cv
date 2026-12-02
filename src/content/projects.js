@@ -2,8 +2,10 @@
  * Project content for the Work slides and case studies.
  * `hero` drives the full-bleed work slide; `mockup` is the fallback art.
  */
-import eventuroxDemo from '../assets/videos/eventurox-demo.mp4'
-import { MockupOTO, MockupNawPay, MockupCamAI, MockupEventurox } from './ProjectArt'
+import { MockupOTO, MockupNawPay, MockupNexaHR, MockupCamAI, MockupEventurox } from './ProjectArt'
+import eventuroxHome from '../assets/images/eventurox/home.webp'
+import eventuroxStats from '../assets/images/eventurox/stats.webp'
+import eventuroxServices from '../assets/images/eventurox/services.webp'
 import otoCover from '../assets/images/oto/cover.webp'
 import otoArchitecture from '../assets/images/oto/architecture.webp'
 import otoFindCall1 from '../assets/images/oto/find-call-1.webp'
@@ -49,6 +51,28 @@ import nawDsType from '../assets/images/nawpay/ds-type.webp'
 import nawDsButtons from '../assets/images/nawpay/ds-buttons.webp'
 import nawDsFeedback from '../assets/images/nawpay/ds-feedback.webp'
 import nawDsInputs from '../assets/images/nawpay/ds-inputs.webp'
+import nexaDashboardLifecycle from '../assets/images/nexahr/dashboard-lifecycle.webp'
+import nexaDashboardCalendar from '../assets/images/nexahr/dashboard-calendar.webp'
+import nexaMarketing from '../assets/images/nexahr/marketing.webp'
+import nexaSignup from '../assets/images/nexahr/signup.webp'
+import nexaLogin from '../assets/images/nexahr/login.webp'
+import nexaEmployees from '../assets/images/nexahr/employees.webp'
+import nexaEmptyEmployees from '../assets/images/nexahr/empty-employees.webp'
+import nexaNoResults from '../assets/images/nexahr/no-results.webp'
+import nexaAttendance from '../assets/images/nexahr/attendance.webp'
+import nexaTimeOff from '../assets/images/nexahr/time-off.webp'
+import nexaWorkplan from '../assets/images/nexahr/workplan.webp'
+import nexaReportSettings from '../assets/images/nexahr/report-settings.webp'
+import nexaCompanyDetails from '../assets/images/nexahr/company-details.webp'
+import nexaDsColour from '../assets/images/nexahr/ds-colour.webp'
+import nexaDsType from '../assets/images/nexahr/ds-type.webp'
+import nexaDsIllustrations from '../assets/images/nexahr/ds-illustrations.webp'
+import nexaDsLogo from '../assets/images/nexahr/ds-logo.webp'
+import nexaMHome from '../assets/images/nexahr/m-home.webp'
+import nexaMTimeOff from '../assets/images/nexahr/m-time-off.webp'
+import nexaMProfile from '../assets/images/nexahr/m-profile.webp'
+import nexaMClockIn from '../assets/images/nexahr/m-clock-in.webp'
+import nexaMWorkplanEmpty from '../assets/images/nexahr/m-workplan-empty.webp'
 
 /* ─── Project Data ──────────────────────────────────────────────── */
 
@@ -62,7 +86,10 @@ export const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupOTO,
-    hero: { image: otoCover, position: '50% 50%' },
+    hero: {
+      image: otoCover, position: '50% 50%',
+      stack: [{ src: otoCover, position: '50% 50%' }, { src: otoFindCall2 }, { src: otoDsColour }],
+    },
     showcase: {
       statement: 'Helping a village find a ride in one phone call.',
       tags: ['MobileApp', 'Mobility', 'DesignSystem'],
@@ -255,7 +282,10 @@ export const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupNawPay,
-    hero: { image: nawWebTopup, position: '50% 0%' },
+    hero: {
+      image: nawWebTopup, position: '50% 0%',
+      stack: [{ src: nawWebTopup }, { src: nawWebReport }, { src: nawDsColors }],
+    },
     showcase: {
       statement: 'Making top-ups and payments simple for a whole network.',
       tags: ['Fintech', 'MobileApp', 'WebApp', 'DesignSystem'],
@@ -410,7 +440,145 @@ export const PROJECTS = [
     accent: '#144EA2',
   },
   {
-    id: 6, number: '03',
+    id: 10, number: '03',
+    title: 'NexaHR',
+    category: 'SaaS · HR Management',
+    client: 'NexaHR',
+    year: '2025',
+    role: 'UX Designer',
+    tools: 'Figma · FigJam',
+    mockup: MockupNexaHR,
+    hero: {
+      image: nexaDashboardLifecycle, position: '0% 0%',
+      stack: [{ src: nexaDashboardLifecycle, position: '0% 0%' }, { src: nexaMarketing }, { src: nexaDsColour, position: '0% 0%' }],
+    },
+    showcase: {
+      statement: 'Running a whole company\'s HR from one calm workspace.',
+      tags: ['SaaS', 'WebApp', 'Responsive', 'DesignSystem'],
+      summary: 'I designed NexaHR, an HR platform for growing companies: workforce analytics, employees, attendance, time off, workplans and KPI reviews, from the marketing page and 30-day trial to the mobile app.',
+      insight: '100+ screens across 19 flows, on one design system with its own illustration set.',
+      background: 'radial-gradient(110% 90% at 100% 0%, #FF8A2B 0%, transparent 55%), radial-gradient(110% 90% at 0% 100%, #6B1F5C 0%, transparent 60%), #1d1218',
+      highlights: [
+        { icon: 'grid', title: 'Insight on day one.', detail: 'Demographics, lifecycle trends and a leave calendar on a single dashboard.' },
+        { icon: 'users', title: 'The whole workforce.', detail: 'Departments, job roles and employees, with clear empty and no-result states.' },
+        { icon: 'check', title: 'Everyday self-service.', detail: 'Clock in, request time off, plan the week and track KPIs without asking HR.' },
+        { icon: 'type', title: 'One friendly system.', detail: 'Tonal palettes, Poppins type, documented components and a set of illustrations.' },
+      ],
+    },
+    cover: { src: nexaDashboardLifecycle, alt: 'NexaHR dashboard showing workforce lifecycle analytics: total employees, new hires, resignations, terminations and a trends chart' },
+    overviewFields: [
+      { label: 'Role', value: 'UX Designer' },
+      { label: 'Platform', value: 'Web app · Mobile responsive · Marketing site' },
+      { label: 'Scope', value: '19 flows · 100+ screens · Design system' },
+      { label: 'Tools', value: 'Figma · FigJam' },
+    ],
+    tagline: 'An HR management platform that brings a company\'s people, time and performance into one place, for admins, managers and every employee.',
+    sections: [
+      {
+        type: 'text',
+        label: 'Overview',
+        heading: 'One place for people, time and performance.',
+        body: [
+          'Small and growing companies often run HR across spreadsheets, chat threads and a separate tool for each job: one for attendance, another for leave, another for reviews. Nobody gets a full picture, and employees have to ask HR for things they should be able to do themselves.',
+          'NexaHR brings this into a single workspace. Admins set up the company, its departments, roles and policies. Managers see how the workforce is changing. Employees clock in, request time off, plan their week and follow their KPIs.',
+        ],
+      },
+      {
+        type: 'process',
+        label: 'Product Scope',
+        steps: [
+          { title: 'Get started', items: ['Marketing page', '30-day trial sign-up', 'Admin login'] },
+          { title: 'Set up', items: ['Company details', 'Working hours', 'Departments & job roles'] },
+          { title: 'People', items: ['Employees', 'Profiles', 'Resignations & exits'] },
+          { title: 'Time', items: ['Attendance & overtime', 'Time off & policies', 'Workplans'] },
+          { title: 'Insight', items: ['Dashboard', 'KPI evaluation', 'Report settings'] },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Getting Started',
+        heading: 'From first visit to a free trial.',
+        body: 'The marketing page leads with one promise and one field. Sign-up asks only for personal and company basics before starting a 30-day trial, and admins log in to a calm, illustrated screen.',
+        columns: 2,
+        images: [
+          { src: nexaMarketing, alt: 'NexaHR marketing page: Experience Effortless HR Management, with an email field and a 30 Days Trial button', caption: 'Marketing page: one headline, one field, one trial button.' },
+          { src: nexaSignup, alt: 'Create your account form with personal and company details', caption: 'Sign-up: just the essentials to start the trial.' },
+          { src: nexaLogin, alt: 'Admin login screen with email, password and an illustration', caption: 'Admin login.' },
+          { src: nexaCompanyDetails, alt: 'Administration page with company details: name, phone, language, country, time zone, currency and logo', caption: 'First setup: company details and working hours.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Dashboard',
+        heading: 'The workforce at a glance.',
+        body: 'Three views answer the questions HR asks most: who works here, how the team is changing, and who is away. Overview cards sit above the detail, and every chart can be filtered.',
+        images: [
+          { src: nexaDashboardLifecycle, alt: 'Workforce lifecycle analytics with hires, resignations and terminations over time', caption: 'Lifecycle analytics: hires, resignations and terminations over time.' },
+          { src: nexaDashboardCalendar, alt: 'Team leave calendar for October with colour-coded leave types', caption: 'Leave and attendance calendar, colour-coded by leave type.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Workforce',
+        heading: 'Every list has a next step.',
+        body: 'Departments, job roles and employees share one pattern: search, filter, act. When a list is empty or a search finds nothing, an illustration explains why and offers the one action that helps.',
+        columns: 2,
+        images: [
+          { src: nexaEmployees, alt: 'Resigned and exited employees table with resignation statuses', caption: 'Employees, filtered to resignations and exits, with clear statuses.' },
+          { src: nexaEmptyEmployees, alt: 'Empty employees state with an Add Employee button', caption: 'Empty state: a friendly nudge to add the first employee.' },
+          { src: nexaNoResults, alt: 'No employees found after a search', caption: 'No results: try a different search.' },
+          { src: nexaReportSettings, alt: 'Report settings with toggles for three reports', caption: 'Report settings: choose which reports are generated.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Self-Service',
+        heading: 'Things employees can do without asking HR.',
+        body: 'Attendance shows the working hours and overtime policy next to a single Clock In button. Time off puts pending requests and leave balances first. Workplans let people submit the week ahead and see when it is approved.',
+        columns: 2,
+        images: [
+          { src: nexaAttendance, alt: 'Attendance overview with a Clock In action and the overtime policy', caption: 'Attendance: clock in, and see the overtime rules up front.' },
+          { src: nexaTimeOff, alt: 'Time off page with pending requests and leave balance charts', caption: 'Time off: pending requests and balances by leave type.' },
+          { src: nexaWorkplan, alt: 'Workplan with planned and expected hours and daily tasks', caption: 'Workplan: planned hours, expected hours and daily tasks.' },
+        ],
+      },
+      {
+        type: 'screens',
+        label: 'Mobile',
+        heading: 'The same workspace, in your pocket.',
+        body: 'Every flow is responsive. On mobile, a bottom bar keeps the most-used areas one tap away, and clocking in checks that you are at the workplace before you can confirm.',
+        screens: [
+          { src: nexaMHome, alt: 'Mobile marketing page', caption: 'Marketing page' },
+          { src: nexaMTimeOff, alt: 'Mobile time off with leave balances', caption: 'Time off' },
+          { src: nexaMClockIn, alt: 'Mobile clock in with a location check on a map', caption: 'Clock in, location aware' },
+          { src: nexaMProfile, alt: 'Mobile employee profile', caption: 'Profile' },
+          { src: nexaMWorkplanEmpty, alt: 'Mobile workplan with no results after filtering', caption: 'Workplan, filtered empty' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Design System',
+        heading: 'Warm orange, deep plum, and a cast of characters.',
+        body: 'A token-based system with tonal palettes for primary orange, secondary plum and tertiary teal, a Poppins type scale with baseline and emphasised styles, and components from buttons and FABs to date pickers and lists. A custom illustration set gives empty, success, error and 404 states the same friendly voice.',
+        columns: 2,
+        images: [
+          { src: nexaDsColour, alt: 'Colour guidance: tonal palettes and light theme roles', caption: 'Tonal palettes and light-theme colour roles.' },
+          { src: nexaDsType, alt: 'Typography scale with baseline and emphasised styles', caption: 'Type scale, baseline and emphasised.' },
+          { src: nexaDsIllustrations, alt: 'Illustration set for done, oh no, no data, greetings and a 404 page', caption: 'Illustrations for every state.' },
+          { src: nexaDsLogo, alt: 'NexaHR logo', caption: 'The NexaHR mark.' },
+        ],
+      },
+    ],
+    outcome: 'NexaHR is a complete, responsive HR product design: from the marketing page and free trial through company setup, workforce management, attendance, time off, workplans and KPI evaluation, all built on one design system with its own illustration set.',
+    metrics: [
+      { value: '19', label: 'Flows, from sign-up to KPI evaluation' },
+      { value: '100+', label: 'Screens and states across web and mobile' },
+      { value: '1', label: 'Design system with a custom illustration set' },
+    ],
+    accent: '#F37A20',
+  },
+  {
+    id: 6, number: '04',
     title: 'Eventurox',
     category: 'Agency Website · Live',
     client: 'Event U Rox',
@@ -420,9 +588,12 @@ export const PROJECTS = [
     duration: 'Live',
     hideFields: ['Duration'],
     url: 'https://www.eventurox.in/',
-    video: eventuroxDemo,
     mockup: MockupEventurox,
-    hero: { video: eventuroxDemo },
+    hero: {
+      image: eventuroxHome, position: '50% 50%',
+      stack: [{ src: eventuroxHome, position: '50% 50%' }, { src: eventuroxStats, position: '50% 50%' }, { src: eventuroxServices, position: '50% 50%' }],
+    },
+    cover: { src: eventuroxHome, alt: 'Eventurox.in home page: Commited to Drive, Beyond experiences. Into impact, over a concert photo' },
     showcase: {
       statement: 'Showing, not telling, what 15 years of events look like.',
       tags: ['Website', 'Events', 'Live'],
@@ -447,7 +618,7 @@ export const PROJECTS = [
     accent: '#f59e0b',
   },
   {
-    id: 8, number: '04',
+    id: 8, number: '05',
     title: 'CamAI',
     category: 'Mobile App · AI',
     client: 'Personal Project',

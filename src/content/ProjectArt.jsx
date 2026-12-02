@@ -1,7 +1,7 @@
-import InViewVideo from '../components/common/InViewVideo'
 import otoCover from '../assets/images/oto/cover.webp'
 import nawWebTopup from '../assets/images/nawpay/web-topup.webp'
-import eventuroxDemo from '../assets/videos/eventurox-demo.mp4'
+import eventuroxHome from '../assets/images/eventurox/home.webp'
+import nexaDashboard from '../assets/images/nexahr/dashboard-lifecycle.webp'
 
 /* Project art used where a project has no photo (slides, case-study cover fallback). */
 
@@ -59,11 +59,18 @@ export function MockupCamAI() {
 
 export function MockupEventurox() {
   return (
-    <InViewVideo
-      src={eventuroxDemo}
-      style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover' }}
+    <img
+      src={eventuroxHome} alt=""
+      style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'center' }}
     />
   )
 }
 
-
+export function MockupNexaHR() {
+  return (
+    <img
+      src={nexaDashboard} alt=""
+      style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'left top' }}
+    />
+  )
+}

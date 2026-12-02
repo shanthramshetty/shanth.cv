@@ -6,6 +6,19 @@ const THUMB = 0.15 // size of the previous/next peeks at the top and bottom
 const PEEK_Y = 43 // % offset of the peeks from the centre
 const OUT_Y = 72 // % offset once a slide has left past an edge
 
+/** Three tilted, overlapping cards of the project's own designs. */
+function SlideStack({ cards, title }) {
+  return (
+    <div className="slide-stack" role="img" aria-label={`${title}: selected designs`}>
+      {cards.slice(0, 3).map((c, k) => (
+        <div key={k} className={`stack-card stack-card-${k + 1}`}>
+          <img src={c.src} alt="" decoding="async" style={{ objectPosition: c.position || '50% 0%' }} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function SlideMedia({ project }) {
   const hero = project.hero || {}
   if (hero.video) return <InViewVideo src={hero.video} className="slide-media-el" />
@@ -51,7 +64,9 @@ export default function ProjectSlide({ project, i, n, pos, open, current, onSele
     >
       <div className="wslide-bg" style={{ background: project.showcase?.background }} />
       <div className="wslide-stage">
-        <div className="slide-frame"><SlideMedia project={project} /></div>
+        {project.hero?.stack
+          ? <SlideStack cards={project.hero.stack} title={project.title} />
+          : <div className="slide-frame"><SlideMedia project={project} /></div>}
       </div>
     </motion.div>
   )
