@@ -75,6 +75,33 @@ import nexaMTimeOff from '../assets/images/nexahr/m-time-off.webp'
 import nexaMProfile from '../assets/images/nexahr/m-profile.webp'
 import nexaMClockIn from '../assets/images/nexahr/m-clock-in.webp'
 import nexaMWorkplanEmpty from '../assets/images/nexahr/m-workplan-empty.webp'
+import camThumb from '../assets/images/camai/thumb.webp'
+import camCover from '../assets/images/camai/cover.webp'
+import camPlatforms from '../assets/images/camai/platforms.webp'
+import camPresetSystem from '../assets/images/camai/presets.webp'
+import camDsFoundations from '../assets/images/camai/ds1.webp'
+import camDsComponents from '../assets/images/camai/ds2.webp'
+import camIosWelcome from '../assets/images/camai/ios-welcome.webp'
+import camIosPermissions from '../assets/images/camai/ios-permissions.webp'
+import camIosStyle from '../assets/images/camai/ios-style.webp'
+import camIosCamera from '../assets/images/camai/ios-camera.webp'
+import camIosPose from '../assets/images/camai/ios-pose.webp'
+import camIosLive from '../assets/images/camai/ios-live.webp'
+import camIosReview from '../assets/images/camai/ios-review.webp'
+import camIosPresets from '../assets/images/camai/ios-presets.webp'
+import camIosLight from '../assets/images/camai/ios-light.webp'
+import camIosColor from '../assets/images/camai/ios-color.webp'
+import camIosMasks from '../assets/images/camai/ios-masks.webp'
+import camIosRemove from '../assets/images/camai/ios-remove.webp'
+import camIosLibrary from '../assets/images/camai/ios-library.webp'
+import camIosPacks from '../assets/images/camai/ios-packs.webp'
+import camIosExport from '../assets/images/camai/ios-export.webp'
+import camAndCamera from '../assets/images/camai/android-camera.webp'
+import camAndPose from '../assets/images/camai/android-pose.webp'
+import camAndPresets from '../assets/images/camai/android-presets.webp'
+import camAndMasks from '../assets/images/camai/android-masks.webp'
+import camAndLibrary from '../assets/images/camai/android-library.webp'
+import camAndExport from '../assets/images/camai/android-export.webp'
 
 /* ─── Project Data ──────────────────────────────────────────────── */
 
@@ -612,53 +639,168 @@ export const PROJECTS = [
     title: 'CamAI',
     category: 'Mobile App · AI',
     client: 'Personal Project',
-    year: 'Ongoing',
-    status: 'In progress',
-    role: 'UX Designer',
+    year: '2026',
+    role: 'UX/UI Designer',
     tools: 'Figma · FigJam',
     hideFields: ['Duration'],
     mockup: MockupCamAI,
-    hero: { art: true },
+    hero: { image: camThumb, position: '50% 50%' },
     showcase: {
-      statement: 'Bringing AI suggestions into the moment of capture.',
-      tags: ['MobileApp', 'AI', 'Prototyping'],
-      summary: 'I designed a capture-to-edit flow where pose and preset suggestions, based on where you are, appear without ever leaving the camera.',
-      insight: 'Prototype testing with users tuned when suggestions appear, and when they stay out of the way.',
+      statement: 'An AI photo director that lives inside the camera.',
+      tags: ['MobileApp', 'AI', 'iOS', 'Android'],
+      summary: 'I designed CamAI, a camera and photo editor where pose ideas and presets that suit the scene appear in the viewfinder, and a Lightroom-style editor is one tap away.',
+      insight: '21 screens for iOS and Android: onboarding, an AI camera, a pro editor with masks and generative remove, a library and sharing.',
       background: 'radial-gradient(120% 90% at 0% 100%, #8b5cf6 0%, transparent 55%), radial-gradient(90% 80% at 100% 0%, #db2777 0%, transparent 55%), #140f24',
       highlights: [
-        { icon: 'pin', title: 'Context-aware.', detail: 'Suggestions draw on the user\'s location and surroundings.' },
-        { icon: 'camera', title: 'Never leave the camera.', detail: 'Poses and presets appear right in the viewfinder.' },
-        { icon: 'sliders', title: 'Capture to edit.', detail: 'One continuous flow, from framing the shot to applying a look.' },
-        { icon: 'check', title: 'Tuned with users.', detail: 'Prototype tests shaped the timing and presentation of every suggestion.' },
+        { icon: 'pin', title: 'Reads the scene.', detail: 'Golden hour, beach, mountain trail: suggestions start from where you are.' },
+        { icon: 'camera', title: 'Never leave the camera.', detail: 'Pose guides and live presets appear right in the viewfinder.' },
+        { icon: 'sliders', title: 'A real editor.', detail: 'Presets, light, colour mixer and AI masks, modelled on Lightroom and Photoshop.' },
+        { icon: 'check', title: 'Native on both.', detail: 'One design system, built to iOS and Material 3 conventions.' },
       ],
     },
-    tagline: 'An AI camera app that suggests poses and presets based on where you are, without ever leaving the camera.',
+    cover: { src: camCover, alt: 'Three CamAI screens: a pose guide on a mountain trail, the AI camera at golden hour, and the preset editor' },
+    overviewFields: [
+      { label: 'Role', value: 'UX/UI Designer' },
+      { label: 'Platform', value: 'iOS & Android' },
+      { label: 'Scope', value: '21 screens · Preset system · Design system' },
+      { label: 'Tools', value: 'Figma · FigJam' },
+    ],
+    tagline: 'An AI camera and photo editor that suggests poses and presets based on where you are, without ever leaving the camera.',
     sections: [
       {
         type: 'text',
-        label: 'Status',
-        heading: 'Work in progress.',
+        label: 'Overview',
+        heading: 'Getting a good photo shouldn\'t take three apps.',
         body: [
-          'CamAI is an ongoing project. The capture-to-edit flow is designed and has been through a first round of prototype testing; I’m now refining the screens.',
-          'New designs and findings will be added here as the work moves forward. Have a thought on it? Send me a postcard from the Post Office.',
+          'Most people take a photo, open Pinterest for pose ideas, retake it, then jump into Lightroom or a filter app to find a look that suits the scene. Every switch breaks the moment, and the help they need lives everywhere except the camera.',
+          'CamAI brings that help to the moment of capture. It reads the scene (light, place, subject) and suggests a pose and a preset in the viewfinder. When the shot is taken, a pro-grade editor is one tap away, with every AI change shown as sliders the user can adjust.',
+        ],
+      },
+      {
+        type: 'pairs',
+        label: 'Problem → Response',
+        heading: 'Every app switch, answered in the camera.',
+        items: [
+          { problem: 'People don\'t know how to pose, so they look up ideas in another app.', feature: 'Pose guide', detail: 'Suggested poses for the spot, with a target outline and a live match score.' },
+          { problem: 'Filters are picked after the moment, often one that fights the light.', feature: 'Live presets', detail: 'Looks chosen for the scene, previewed live before you press the shutter.' },
+          { problem: 'Pro editors are powerful but intimidating on a phone.', feature: 'Readable editor', detail: 'Lightroom-style panels with plain labels, centred sliders and one-tap Auto.' },
+          { problem: 'AI edits feel like a black box.', feature: 'Visible AI', detail: 'Every AI change is listed and shown as sliders, so it can be undone or tuned.' },
+          { problem: 'Strangers and cars ruin travel photos.', feature: 'Generative remove', detail: 'Distractions are detected and removed in one tap, or brushed by hand.' },
+        ],
+      },
+      {
+        type: 'process',
+        label: 'Process',
+        heading: 'From references to a native app.',
+        body: 'I studied how people shoot and edit today, borrowed proven patterns from Lightroom, Photoshop and the iOS and Android cameras, and designed one system that runs natively on both platforms.',
+        steps: [
+          { title: 'Discover', items: ['Shooting & editing habits', 'Lightroom, Photoshop, VSCO', 'Native camera apps'] },
+          { title: 'Define', items: ['Capture-to-edit flow', 'When AI should speak', 'Platform conventions'] },
+          { title: 'Design', items: ['21 hi-fi screens', 'Preset system', 'Design system'] },
+          { title: 'Test', items: ['Prototype sessions', 'Suggestion timing', 'One-hand reach'] },
+        ],
+      },
+      {
+        type: 'flow',
+        label: 'Onboarding',
+        heading: 'Three steps, and it already knows your style.',
+        body: 'Onboarding explains why each permission helps, notes that scene detection runs on the device, and asks people to pick looks they love so the first suggestions already feel personal.',
+        steps: [
+          { src: camIosWelcome, alt: 'Welcome screen: See the shot before you take it, over a photo of a woman with a film camera on a beach', title: 'Welcome', caption: 'One promise, one button.' },
+          { src: camIosPermissions, alt: 'Permissions screen explaining camera, location and photos access, with an on-device privacy note', title: 'Permissions', caption: 'Each permission says what it unlocks.' },
+          { src: camIosStyle, alt: 'Pick looks you love: a grid of six photos in different styles, three selected', title: 'Pick your style', caption: 'Seeds the AI with your taste.' },
+        ],
+      },
+      {
+        type: 'flow',
+        label: 'AI Camera',
+        heading: 'Suggestions that come to you.',
+        body: 'The camera detects the scene and shows it as a small chip. A single tip and a row of live presets sit above the shutter, never more. Opening Poses shows a target outline and a match score, and can take the photo automatically when you hit the pose.',
+        steps: [
+          { src: camIosCamera, alt: 'AI camera at golden hour on a beach with a scene chip, face focus, a posing tip and live preset thumbnails', title: 'Scene-aware camera', caption: 'Golden hour · beach · backlit.' },
+          { src: camIosPose, alt: 'Pose guide on a mountain trail with a target outline, a skeleton over the subject and suggested poses', title: 'Pose guide', caption: 'Target outline and a live match score.' },
+          { src: camIosLive, alt: 'Live presets on a sunset photo, Golden Glow marked as the AI pick with a strength slider', title: 'Live presets', caption: 'Preview the look before the shot.' },
+          { src: camIosReview, alt: 'Before and after split of a portrait with a list of three automatic fixes', title: 'Instant review', caption: 'Every auto-fix is listed.' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Preset System',
+        heading: 'Presets you can read.',
+        body: 'Presets are modelled on Lightroom presets and Photoshop adjustment layers. Each look is a recipe of real sliders, so it can be learned, tuned and saved as your own. The AI pick is highlighted for the scene, never applied silently.',
+        images: [
+          { src: camPresetSystem, alt: 'One sunset photo shown in eight presets, from Original to B&W Classic, each with its slider recipe', caption: 'One photo, eight looks, each a readable slider recipe.' },
+        ],
+      },
+      {
+        type: 'flow',
+        label: 'Pro Editor',
+        heading: 'Lightroom power, phone-sized.',
+        body: 'The editor follows the order photographers already know: presets, light, colour, masks. Sliders are centred for plus and minus values, the histogram stays in view, and AI masks select the sky, subject or background in one tap. Generative remove finds distractions and cleans them up.',
+        steps: [
+          { src: camIosPresets, alt: 'Editor with a portrait, preset categories and the Kodak 200 preset selected at 85 percent', title: 'Presets', caption: 'For you, Portrait, Film, Travel, B&W.' },
+          { src: camIosLight, alt: 'Light panel with a histogram and sliders for exposure, contrast, highlights, shadows and blacks', title: 'Light', caption: 'Centred sliders and an Auto button.' },
+          { src: camIosColor, alt: 'Colour mixer on a Kerala backwaters photo with hue, saturation and luminance sliders for greens', title: 'Colour mixer', caption: 'HSL per colour, with tips.' },
+          { src: camIosMasks, alt: 'AI sky mask over a mountain lake photo with Sky, Subject, Background and Brush masks', title: 'AI masks', caption: 'Sky, subject or background in one tap.' },
+          { src: camIosRemove, alt: 'Generative remove highlighting people and a parked car behind two travellers', title: 'Generative remove', caption: 'Distractions found for you.' },
+        ],
+      },
+      {
+        type: 'screens',
+        label: 'Library & Sharing',
+        heading: 'Organised by trip, shared without the location.',
+        body: 'The library groups photos by place and trip, and can turn a trip into a matching set. Preset packs are suggested for where you are, and any photo\'s look can be copied into a new preset. Sharing removes GPS data by default.',
+        screens: [
+          { src: camIosLibrary, alt: 'Library grouped into Alleppey backwaters and Paris weekend', caption: 'Library' },
+          { src: camIosPacks, alt: 'Presets: create from a photo, trip packs for Kerala and my presets', caption: 'Preset packs' },
+          { src: camIosExport, alt: 'Save and share sheet with JPEG, HEIC and DNG, quality, remove location and share targets', caption: 'Save & share' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'iOS & Android',
+        heading: 'One design, native on both.',
+        body: 'The layout and components are shared, but each platform keeps its own conventions: Dynamic Island, SF-style type and iOS switches on iPhone; Roboto, Material 3 chips, the pill navigation indicator and the gesture bar on Android.',
+        images: [
+          { src: camPlatforms, alt: 'The camera and editor screens on iOS and Android side by side', caption: 'Camera and editor on iOS and Android.' },
+        ],
+      },
+      {
+        type: 'screens',
+        label: 'Android',
+        heading: 'The Android app.',
+        body: 'The same flows, built to Material 3.',
+        screens: [
+          { src: camAndCamera, alt: 'Android AI camera at golden hour', caption: 'Camera' },
+          { src: camAndPose, alt: 'Android pose guide', caption: 'Pose guide' },
+          { src: camAndPresets, alt: 'Android preset editor', caption: 'Presets' },
+          { src: camAndMasks, alt: 'Android AI sky mask', caption: 'AI masks' },
+          { src: camAndLibrary, alt: 'Android library', caption: 'Library' },
+          { src: camAndExport, alt: 'Android save and share sheet', caption: 'Save & share' },
+        ],
+      },
+      {
+        type: 'gallery',
+        label: 'Design System',
+        heading: 'Dark by default, AI in one gradient.',
+        body: 'A dark UI keeps the photo in focus. The violet-to-pink gradient appears only where AI acts, so users always know when the app is making a suggestion. Glass chips stay readable over any photo, and every control is sized for one-handed use.',
+        columns: 2,
+        images: [
+          { src: camDsFoundations, alt: 'Colour tokens, the AI gradient and the Sora, Inter and Roboto type scale', caption: 'Foundations: colour tokens, AI gradient, type.' },
+          { src: camDsComponents, alt: 'Buttons, shutter, glass chips, tabs, sliders and preset tiles', caption: 'Components: buttons, chips, sliders, preset tiles.' },
         ],
       },
       {
         type: 'text',
-        label: 'Challenge',
-        body: 'Getting a good photo often means leaving the camera: looking elsewhere for pose ideas, then switching to a separate editor to find a look that suits the scene. Each switch breaks the moment, and the guidance people need lives outside the place where the photo is actually taken.',
-      },
-      {
-        type: 'text',
-        label: 'Approach',
-        body: 'I designed a single capture-to-edit flow where suggestions come to the user. Pose and preset suggestions are based on the user\'s location and surroundings and appear directly in the camera, so the user never has to leave it to get help. In-camera suggestions can easily get in the way, so I tested prototypes with users to tune when suggestions appear and how they are presented.',
+        label: 'Credits',
+        body: 'Photography in the screens is from Unsplash, by Katie Drazdauskaite, Eryk Piotr Munk, Chris Leipelt, JR Clavant, Meg Wagener, Justin Buisson, Alessio Furlan, Dixit Dhinakaran, Meriç Dağlı, Ajmal MK, Rohit Dey and others.',
       },
     ],
-    outcome: 'So far, prototype testing has shaped the timing and presentation of suggestions, keeping the camera fast and uncluttered while still helping users get a better shot. More to come as the project continues.',
+    outcome: 'CamAI is a complete iOS and Android design, from onboarding through an AI camera, pose guide, live presets and a Lightroom-style editor to the library and sharing, built on one design system. Prototype testing shaped when suggestions appear, keeping the camera fast and uncluttered.',
     metrics: [
-      { value: '0', label: 'App switches needed to get pose & preset ideas' },
-      { value: '2', label: 'Context signals behind suggestions: location & surroundings' },
-      { value: 'Tested', label: 'Suggestion timing tuned through user prototype testing' },
+      { value: '21', label: 'Hi-fi screens across iOS and Android' },
+      { value: '0', label: 'App switches needed for pose and preset ideas' },
+      { value: '8', label: 'Readable presets in the starter system' },
     ],
     accent: '#8b5cf6',
   },
