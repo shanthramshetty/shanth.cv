@@ -216,7 +216,8 @@ video.dossier-media { object-fit: cover; }
   .dial { width: min(100%, 380px); }
   .work-stage { height: min(86svh, 780px); min-height: 520px; }
   .panel-main { min-height: 0; }
-  .about, .cs2-hero { padding-top: clamp(2rem, 6cqi, 3.5rem); }
+  .about { padding-top: clamp(2rem, 6cqi, 3.5rem); }
+  .cs2-sticky { top: calc(0.5rem + 44px + 0.25rem); padding-top: 0.75rem; box-shadow: none; }
 }
 @media (max-width: 520px) {
   .topnav-mail-full { display: none; }

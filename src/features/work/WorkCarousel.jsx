@@ -3,13 +3,16 @@ import { motion, AnimatePresence, useReducedMotion, useMotionValue, useSpring, u
 import { PROJECTS } from '../../content/projects'
 import { pad2 } from '../../utils/format'
 import ProjectSlide from './ProjectSlide'
+import { WORK_SCROLL_MODE } from '../../config/motion'
 
 const N = PROJECTS.length
 const ITEM_PX = 520 // wheel distance that moves one project
 const MAX_EVENT_PX = 90 // cap per wheel event so fast flicks stay controllable
-const QUIET_MS = 160 // wheel pause that counts as "stopped" → glide to a project
+const GAP_MS = 120 // a pause this long between wheel events starts a new gesture
 const NUDGE = 0.12 // a small push past a project is enough to go to the next one
 const OPEN_AT = 0.8 // text shows once the card is 80% open
+const ARRIVED = 0.015 // close enough to a project to open it up
+const FLING = 7 // how far release velocity carries the glide (in events)
 
 const wrap = v => ((Math.round(v) % N) + N) % N
 
@@ -26,11 +29,11 @@ export default function WorkCarousel({ index, setIndex, onOpen }) {
   const reduce = useReducedMotion()
   const stageRef = useRef(null)
   const target = useMotionValue(index)
-  const pos = useSpring(target, reduce ? { stiffness: 2000, damping: 120 } : { stiffness: 140, damping: 26, mass: 0.9, restDelta: 0.0005 })
+  const pos = useSpring(target, reduce ? { stiffness: 2000, damping: 120 } : { stiffness: 170, damping: 28, mass: 0.85, restDelta: 0.001, restSpeed: 0.01 })
   const open = useMotionValue(1)
   const [current, setCurrent] = useState(index)
   const [textOn, setTextOn] = useState(true)
-  const wheel = useRef({ last: 0, start: 0, timer: 0 })
+  const wheel = useRef({ last: 0, start: 0, timer: 0, hist: [], peak: 0, locked: false, active: false })
   const openAnim = useRef(null)
   const openTo = useRef(1)
 
@@ -43,17 +46,20 @@ export default function WorkCarousel({ index, setIndex, onOpen }) {
       : { duration: 0.45, ease: [0.4, 0, 0.2, 1] })
   }, [open, reduce])
 
-  // Track the project nearest the centre, and open up once the spring rests on it.
+  // Track the project nearest the centre, and open up as soon as the spring
+  // arrives on a settled target (no waiting for the last sub-pixel of motion).
+  const arrive = p => {
+    const t = target.get()
+    if (wheel.current.active || Math.abs(t - Math.round(t)) > 1e-6 || Math.abs(p - t) > ARRIVED) return
+    setIndex(wrap(t))
+    setOpen(1)
+  }
   useMotionValueEvent(pos, 'change', p => {
     const near = wrap(p)
     if (near !== current) setCurrent(near)
+    arrive(p)
   })
-  useMotionValueEvent(pos, 'animationComplete', () => {
-    if (Math.abs(target.get() - Math.round(target.get())) < 1e-6 && performance.now() - wheel.current.last > QUIET_MS) {
-      setIndex(wrap(target.get()))
-      setOpen(1)
-    }
-  })
+  useMotionValueEvent(pos, 'animationComplete', () => arrive(pos.get()))
   useMotionValueEvent(open, 'change', o => {
     const on = o >= OPEN_AT
     if (on !== textOn) setTextOn(on)
@@ -66,33 +72,86 @@ export default function WorkCarousel({ index, setIndex, onOpen }) {
 
   const step = useCallback(dir => goTo(Math.round(target.get()) + dir), [goTo, target])
 
-  // Wheel: follows the scroll continuously, then glides to a project.
+  // Wheel / trackpad. Trackpads keep firing small "inertia" events for a
+  // second or more after the fingers lift; treating those as input is what
+  // made the cards crawl and stall before snapping. Each gesture is tracked:
+  // once its deltas start decaying it is the inertia tail, so we settle
+  // straight away and swallow the rest of it. A fresh push (bigger delta or
+  // a pause) starts a new gesture.
   useEffect(() => {
     const el = stageRef.current
     const w = wheel.current
     if (!el) return
-    const settle = () => {
-      const t = target.get(), base = w.start
-      const moved = t - base
-      const dest = Math.abs(moved) < NUDGE ? Math.round(base) : moved > 0 ? Math.ceil(t - NUDGE + 1e-6) : Math.floor(t + NUDGE - 1e-6)
+    const mode = reduce ? 'snap' : WORK_SCROLL_MODE
+
+    const settle = (velocity = 0) => {
+      clearTimeout(w.timer)
+      w.active = false
+      const t = target.get() + (mode === 'glide' ? velocity * FLING : 0)
+      const moved = t - w.start
+      let dest = Math.abs(moved) < NUDGE ? w.start : moved > 0 ? Math.ceil(t - NUDGE + 1e-6) : Math.floor(t + NUDGE - 1e-6)
+      dest = Math.max(w.start - 2, Math.min(w.start + 2, dest)) // one flick moves at most two projects
       target.set(dest)
+      arrive(pos.get())
     }
+
     const onWheel = e => {
       e.preventDefault()
+      if (e.ctrlKey) return // pinch-zoom
       const now = performance.now()
-      if (now - w.last > QUIET_MS) w.start = Math.round(target.get())
-      w.last = now
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1
       const raw = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit
-      const delta = Math.max(-MAX_EVENT_PX, Math.min(MAX_EVENT_PX, raw))
+      if (!raw) return
+      const mag = Math.abs(raw)
+      const dir = Math.sign(raw)
+
+      // New gesture? A pause, a reversal, or a push clearly stronger than the decaying tail.
+      const recent = w.hist.slice(-3)
+      const tailMax = recent.length ? Math.max(...recent.map(Math.abs)) : 0
+      const fresh = now - w.last > GAP_MS
+        || (recent.length && dir !== Math.sign(recent[recent.length - 1]) && mag > 8)
+        || (w.locked && mag > tailMax * 1.6 + 6)
+      w.last = now
+      if (fresh) {
+        w.hist = []; w.peak = 0; w.locked = false; w.active = false
+        w.start = Math.round(target.get())
+      }
+      w.hist.push(raw)
+      if (w.hist.length > 6) w.hist.shift()
+      w.peak = Math.max(w.peak, mag)
+      if (w.locked) return // inertia from a gesture that has already settled
+
+      if (mode === 'snap') {
+        // First meaningful push of a gesture moves one project; the rest is ignored.
+        if (mag < 4 && w.peak < 4) return
+        w.locked = true
+        goTo(w.start + dir)
+        return
+      }
+
+      w.active = true
       setOpen(0)
+      const delta = Math.max(-MAX_EVENT_PX, Math.min(MAX_EVENT_PX, raw))
       target.set(target.get() + delta / ITEM_PX)
+
+      // Inertia detection (glide): deltas falling steadily after a real push.
+      const h = w.hist
+      const decaying = h.length >= 4 && w.peak > 12 && mag < w.peak * 0.55
+        && Math.abs(h[h.length - 1]) <= Math.abs(h[h.length - 2])
+        && Math.abs(h[h.length - 2]) <= Math.abs(h[h.length - 3])
+      if (mode === 'glide' && decaying) {
+        const v = h.slice(-3).reduce((sum, d) => sum + Math.max(-MAX_EVENT_PX, Math.min(MAX_EVENT_PX, d)), 0) / 3 / ITEM_PX
+        w.locked = true
+        settle(v)
+        return
+      }
       clearTimeout(w.timer)
-      w.timer = setTimeout(settle, QUIET_MS)
+      w.timer = setTimeout(() => settle(), mode === 'free' ? 140 : 90)
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => { el.removeEventListener('wheel', onWheel); clearTimeout(w.timer) }
-  }, [setOpen, target])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setOpen, target, goTo, reduce])
 
   // Touch: horizontal swipes (vertical drags still scroll the page on phones).
   const touch = useRef(null)
@@ -120,7 +179,7 @@ export default function WorkCarousel({ index, setIndex, onOpen }) {
 
   return (
     <section
-      ref={stageRef} className={`work-stage${textOn ? '' : ' is-card'}`}
+      ref={stageRef} className={`work-stage${textOn ? '' : ' is-card'}`} data-lenis-prevent
       aria-roledescription="carousel" aria-label="Selected work"
       onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
     >

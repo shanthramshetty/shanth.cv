@@ -59,14 +59,20 @@ export default function CaseStudy({ project, total, onBack, onNext, nextProject 
     >
       <ProgressBar color={project.accent} />
 
-      <header className="cs2-wrap cs2-hero">
-        <div className="cs2-kicker cs2-mono">
-          <button onClick={onBack} className="cs2-back">
-            <span aria-hidden="true">←</span> All work
-          </button>
-          <span>Case study {project.number} / {pad2(total)}</span>
-          <span className="cs2-kicker-cat">{project.category}</span>
+      {/* Sticks under the top nav while reading, so "All work" is always one click away. */}
+      <div className="cs2-sticky">
+        <div className="cs2-wrap">
+          <div className="cs2-kicker cs2-mono">
+            <button onClick={onBack} className="cs2-back">
+              <span aria-hidden="true">←</span> All work
+            </button>
+            <span>Case study {project.number} / {pad2(total)}</span>
+            <span className="cs2-kicker-cat">{project.category}</span>
+          </div>
         </div>
+      </div>
+
+      <header className="cs2-wrap cs2-hero">
 
         <motion.h1
           className="cs2-title"
