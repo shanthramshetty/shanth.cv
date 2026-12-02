@@ -4,9 +4,11 @@
  */
 import { MockupOTO, MockupNawPay, MockupNexaHR, MockupCamAI, MockupEventurox } from './ProjectArt'
 import eventuroxHome from '../assets/images/eventurox/home.webp'
-import eventuroxStats from '../assets/images/eventurox/stats.webp'
-import eventuroxServices from '../assets/images/eventurox/services.webp'
 import otoCover from '../assets/images/oto/cover.webp'
+import otoThumb from '../assets/images/oto/thumb.webp'
+import nawThumb from '../assets/images/nawpay/thumb.webp'
+import nexaThumb from '../assets/images/nexahr/thumb.webp'
+import eventuroxThumb from '../assets/images/eventurox/thumb.webp'
 import otoArchitecture from '../assets/images/oto/architecture.webp'
 import otoFindCall1 from '../assets/images/oto/find-call-1.webp'
 import otoFindCall2 from '../assets/images/oto/find-call-2.webp'
@@ -86,10 +88,7 @@ export const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupOTO,
-    hero: {
-      image: otoCover, position: '50% 50%',
-      stack: [{ src: otoCover, position: '50% 50%' }, { src: otoFindCall2 }, { src: otoDsColour }],
-    },
+    hero: { image: otoThumb, position: '50% 50%' },
     showcase: {
       statement: 'Helping a village find a ride in one phone call.',
       tags: ['MobileApp', 'Mobility', 'DesignSystem'],
@@ -282,10 +281,7 @@ export const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupNawPay,
-    hero: {
-      image: nawWebTopup, position: '50% 0%',
-      stack: [{ src: nawWebTopup }, { src: nawWebReport }, { src: nawDsColors }],
-    },
+    hero: { image: nawThumb, position: '50% 50%' },
     showcase: {
       statement: 'Making top-ups and payments simple for a whole network.',
       tags: ['Fintech', 'MobileApp', 'WebApp', 'DesignSystem'],
@@ -448,10 +444,7 @@ export const PROJECTS = [
     role: 'UX Designer',
     tools: 'Figma · FigJam',
     mockup: MockupNexaHR,
-    hero: {
-      image: nexaDashboardLifecycle, position: '0% 0%',
-      stack: [{ src: nexaDashboardLifecycle, position: '0% 0%' }, { src: nexaMarketing }, { src: nexaDsColour, position: '0% 0%' }],
-    },
+    hero: { image: nexaThumb, position: '50% 50%' },
     showcase: {
       statement: 'Running a whole company\'s HR from one calm workspace.',
       tags: ['SaaS', 'WebApp', 'Responsive', 'DesignSystem'],
@@ -589,10 +582,7 @@ export const PROJECTS = [
     hideFields: ['Duration'],
     url: 'https://www.eventurox.in/',
     mockup: MockupEventurox,
-    hero: {
-      image: eventuroxHome, position: '50% 50%',
-      stack: [{ src: eventuroxHome, position: '50% 50%' }, { src: eventuroxStats, position: '50% 50%' }, { src: eventuroxServices, position: '50% 50%' }],
-    },
+    hero: { image: eventuroxThumb, position: '50% 50%' },
     cover: { src: eventuroxHome, alt: 'Eventurox.in home page: Commited to Drive, Beyond experiences. Into impact, over a concert photo' },
     showcase: {
       statement: 'Showing, not telling, what 15 years of events look like.',
